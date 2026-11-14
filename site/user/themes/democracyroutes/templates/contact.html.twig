@@ -1,0 +1,29 @@
+{% extends 'partials/base.html.twig' %}
+{% block content %}
+{% set email = page.header.email|default('TODO@democracyroutes.com') %}
+<article class="wrap page">
+    <header class="page-head">
+        <p class="eyebrow">Get in touch</p>
+        <h1>{{ page.title }}</h1>
+        {% if page.header.subtitle %}<p class="lede">{{ page.header.subtitle }}</p>{% endif %}
+    </header>
+    <div class="prose">{{ page.content|raw }}</div>
+    <div class="contact-grid">
+        <section class="card">
+            <h2>Email</h2>
+            <p class="big"><a href="mailto:{{ email|e('html_attr') }}">{{ email }}</a></p>
+            <p>Tell us about your assembly, your institution and the date you have in mind.</p>
+        </section>
+        <section class="card">
+            <h2>Open source</h2>
+            <p class="big"><a href="https://github.com/Democracy-Routes" rel="noopener">github.com/Democracy-Routes</a></p>
+            <p>Issues and pull requests are welcome on both tools.</p>
+        </section>
+        <section class="card">
+            <h2>Where</h2>
+            <p class="big">Based in Europe</p>
+            <p>Our servers and providers are European too.</p>
+        </section>
+    </div>
+</article>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'partials/base.html.twig' %}
+{% set code = page.header.http_response_code|default(404) %}
+{% block content %}
+<section class="wrap page error-page">
+    <p class="eyebrow">{{ code }}</p>
+    <h1>{{ code == 404 ? 'This route leads nowhere.' : 'Something went wrong.' }}</h1>
+    <p class="lede">{{ code == 404 ? 'The address may be incomplete, or the page may have moved.' : 'That is on our side. Try again in a moment.' }}</p>
+    <p><a class="button button-primary" href="{{ home_url }}">Back to the home page</a></p>
+</section>
+{% endblock %}

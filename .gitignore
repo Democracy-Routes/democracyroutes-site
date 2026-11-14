@@ -1,0 +1,6 @@
+runtime/
+backups/
+shots/
+.env
+*.log
+*-private.php

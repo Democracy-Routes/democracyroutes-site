@@ -1,0 +1,23 @@
+{% set nav = [
+    {label: 'Home', url: '/'},
+    {label: 'About', url: '/about'},
+    {label: 'Scope', url: '/scope'},
+    {label: 'Team', url: '/team'},
+    {label: 'Contact', url: '/contact'}
+] %}
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" href="{{ home_url }}">
+            <span class="logo-plate"><img src="{{ url('theme://images/dr-tree-512.png') }}" alt="" width="36" height="36"></span>
+            <span class="brand-name">Democracy Routes</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+            <ul>
+            {% for item in nav %}
+                {% set active = (item.url == '/' ? page.route == '/' : page.route starts with item.url) %}
+                <li><a href="{{ base_url }}{{ item.url == '/' ? '' : item.url }}"{% if active %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+            {% endfor %}
+            </ul>
+        </nav>
+    </div>
+</header>

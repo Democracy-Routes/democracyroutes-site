@@ -1,0 +1,17 @@
+{%- if config.themes.democracyroutes.robots_allow -%}
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /backup/
+Disallow: /bin/
+Disallow: /cache/
+Disallow: /logs/
+Disallow: /system/
+Disallow: /vendor/
+Disallow: /user/
+
+Sitemap: {{ base_url_absolute }}/sitemap.xml
+{%- else -%}
+User-agent: *
+Disallow: /
+{%- endif %}

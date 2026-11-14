@@ -1,0 +1,13 @@
+title: Democracy Routes
+default_lang: en
+author:
+  name: Democracy Routes
+  email: TODO@democracyroutes.com
+metadata:
+  description: Open-source tools for citizens' assemblies and online consultation. Meet at the tables, report, vote online, follow up.
+  keywords: Democracy Routes, citizens' assembly, deliberation, Polis, Citizens, civic tech, participation
+summary:
+  enabled: true
+  format: short
+  size: 42
+  delimiter: '=== '

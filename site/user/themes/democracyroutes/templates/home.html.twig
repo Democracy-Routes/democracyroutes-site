@@ -1,0 +1,71 @@
+{% extends 'partials/base.html.twig' %}
+{% block content %}
+{% set h = page.header %}
+<section class="hero">
+    <div class="wrap hero-inner">
+        <div class="hero-copy">
+            <p class="eyebrow">{{ h.eyebrow }}</p>
+            <h1>{{ h.claim }}</h1>
+            <p class="lede">{{ h.lead }}</p>
+            <p class="button-row">
+                <a class="button button-primary" href="{{ base_url }}/about">What is Democracy Routes</a>
+                <a class="button" href="{{ base_url }}/contact">Get in touch</a>
+            </p>
+        </div>
+        <div class="hero-mark"><div class="logo-plate logo-plate-xl"><img src="{{ url('theme://images/dr-tree-512.png') }}" alt="The Democracy Routes tree: hands and symbols growing from a network of roots" width="420" height="420"></div></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <h2 class="section-title">Two tools, one route</h2>
+        <p class="section-lede">An assembly in a room and a vote anyone can join are two halves of the same process. Each tool stands on its own and hands over to the other.</p>
+        <div class="cards">
+        {% for t in h.tools %}
+            <article class="card tool">
+                <p class="tag">{{ t.tag }}</p>
+                <h3>{{ t.name }}</h3>
+                <p>{{ t.text }}</p>
+                <p class="card-links">
+                    <a class="button button-primary" href="{{ t.app_url }}" rel="noopener">{{ t.app_label }}</a>
+                    <a class="button" href="{{ t.source_url }}" rel="noopener">Source on GitHub</a>
+                </p>
+            </article>
+        {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-tint">
+    <div class="wrap">
+        <h2 class="section-title">How a route works</h2>
+        <ol class="steps">
+        {% for s in h.steps %}
+            <li><span class="step-n">{{ loop.index }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+        {% endfor %}
+        </ol>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap why">
+        <h2 class="section-title">Why</h2>
+        <div>
+            <p class="why-text">{{ h.why }}</p>
+            <ul class="chips">
+            {% for c in h.why_points %}<li>{{ c }}</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="cta">
+            <h2>Planning an assembly or a consultation?</h2>
+            <p>Tell us what you want to decide and with whom. We will tell you honestly whether these tools fit.</p>
+            <p><a class="button button-light" href="{{ base_url }}/contact">Contact us</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

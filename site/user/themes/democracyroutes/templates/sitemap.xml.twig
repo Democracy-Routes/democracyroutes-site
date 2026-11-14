@@ -1,0 +1,10 @@
+{%- set items = [] -%}
+{%- for top in pages.children.published -%}
+    {%- if top.routable and top.template not in ['robots', 'sitemap', 'error'] -%}
+        {%- set items = items|merge([top]) -%}
+    {%- endif -%}
+{%- endfor -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for item in items %}  <url><loc>{{ item.url(true, true)|e }}</loc><lastmod>{{ item.modified|date('c') }}</lastmod></url>
+{% endfor %}</urlset>

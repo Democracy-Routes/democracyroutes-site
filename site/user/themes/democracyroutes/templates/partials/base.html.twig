@@ -1,0 +1,35 @@
+{% set site_title = site.title|default('Democracy Routes') %}
+{% set page_title = page.route == '/' ? site_title ~ ' — routes from the table to the vote' : (page.title ? page.title ~ ' — ' ~ site_title : site_title) %}
+{% set description = page.header.metadata.description|default(page.header.summary|default(site.metadata.description)) %}
+{% set accent_requested = config.themes.democracyroutes.accent_color|default('#c2410c') %}
+{% set accent = accent_requested matches '/^#[0-9a-fA-F]{6}$/' ? accent_requested : '#c2410c' %}
+<!doctype html>
+<html lang="{{ grav.language.getActive|default('en') }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)">
+    <title>{{ page_title|e }}</title>
+    <meta name="description" content="{{ description|striptags|slice(0, 180)|e }}">
+    <link rel="canonical" href="{{ page.url(true, true) }}">
+    <link rel="icon" href="{{ url('theme://images/dr-tree-512.png') }}" type="image/png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page.title|default(site_title)|e }}">
+    <meta property="og:description" content="{{ description|striptags|slice(0, 180)|e }}">
+    <meta property="og:url" content="{{ page.url(true, true) }}">
+    <meta property="og:image" content="{{ url('theme://images/dr-tree-512.png', true) }}">
+    <link rel="preload" href="{{ url('theme://fonts/inter/inter-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+    {{ assets.css()|raw }}
+    <style>:root{--accent-base:{{ accent|raw }}}</style>
+</head>
+<body class="template-{{ page.template|e('html_attr') }}">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {% include 'partials/site-header.html.twig' %}
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+    {% include 'partials/site-footer.html.twig' %}
+</body>
+</html>

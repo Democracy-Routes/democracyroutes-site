@@ -1,0 +1,35 @@
+name: Democracy Routes
+slug: democracyroutes
+type: theme
+version: 1.0.0
+description: "A quiet public site for Democracy Routes: one stylesheet on tokens, light and dark, self-hosted Inter."
+icon: tree
+author:
+  name: Democracy Routes
+homepage: https://democracyroutes.com
+license: MIT
+
+dependencies:
+  - { name: grav, version: '>=2.0.0' }
+
+form:
+  validation: loose
+  fields:
+    accent_color:
+      type: colorpicker
+      label: Accent colour
+      default: '#c2410c'
+    footer_text:
+      type: text
+      label: Footer line
+      default: Open source, made in Europe.
+    robots_allow:
+      type: toggle
+      label: Allow search engines
+      default: 1
+      highlight: 1
+      options:
+        1: Yes
+        0: 'No, block everything'
+      validate:
+        type: bool

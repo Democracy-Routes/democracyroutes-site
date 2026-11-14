@@ -1,0 +1,22 @@
+{% extends 'partials/base.html.twig' %}
+{% block content %}
+<article class="wrap page">
+    <header class="page-head">
+        <p class="eyebrow">{{ page.header.eyebrow|default('The people') }}</p>
+        <h1>{{ page.title }}</h1>
+        {% if page.header.subtitle %}<p class="lede">{{ page.header.subtitle }}</p>{% endif %}
+    </header>
+    <div class="prose">{{ page.content|raw }}</div>
+    <ul class="team-grid">
+    {% for m in page.header.members %}
+        <li class="card member">
+            <span class="avatar" aria-hidden="true">{{ m.name|slice(0, 1)|upper }}</span>
+            <h2>{{ m.name }}</h2>
+            <p class="role">{{ m.role }}</p>
+            <p>{{ m.bio }}</p>
+            {% if m.link %}<p><a href="{{ m.link }}" rel="noopener">Profile &rarr;</a></p>{% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+</article>
+{% endblock %}

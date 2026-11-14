@@ -1,0 +1,62 @@
+home:
+  alias: /home
+pages:
+  theme: democracyroutes
+  markdown:
+    extra: true
+    auto_line_breaks: false
+    auto_url_links: true
+    escape_markup: false
+  process:
+    markdown: true
+    twig: false
+  types:
+    - html
+    - htm
+    - xml
+  expires: 604800
+  redirect_default_code: 301
+cache:
+  enabled: true
+  check:
+    method: file
+  driver: auto
+  prefix: g
+  gzip: true
+  allow_webserver_gzip: true
+twig:
+  cache: true
+  debug: false
+  auto_reload: true
+  autoescape: true
+assets:
+  css_pipeline: true
+  css_minify: true
+  js_pipeline: true
+  js_minify: true
+  enable_asset_timestamp: true
+errors:
+  display: false
+  log: true
+debugger:
+  enabled: false
+session:
+  enabled: true
+  name: democracyroutes_session
+  secure: false
+  httponly: true
+  samesite: Lax
+  split: true
+  timeout: 1800
+security:
+  default_frame_option: same-origin
+  xss_whitelist: false
+reverse_proxy_setup: true
+http_x_forwarded:
+  protocol: true
+  host: false
+  port: false
+  ip: true
+force_ssl: false
+force_lowercase_urls: true
+timezone: Europe/Rome
