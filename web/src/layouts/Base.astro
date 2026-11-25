@@ -11,10 +11,10 @@ const fullTitle = page === 'home' || !title ? s.meta.homeTitle : `${title} — $
 const desc = description ?? s.meta.description;
 const canonical = page ? site.url + href(lang, page) : null;
 const L = tl[lang];
-const label = (k: PageKey) => (isLanding(k) ? L.nav[k] : k === 'scope' ? L.nav.scope : s.ui.nav[k as 'about']);
-const nav: PageKey[] = ['citizens', 'polis', 'stack', 'about', 'team', 'contact'];
+const label = (k: PageKey) => (k === 'stack' ? s.home.hosting : isLanding(k) ? L.nav[k] : k === 'scope' ? L.nav.scope : s.ui.nav[k as 'about']);
+const nav: PageKey[] = ['citizens', 'polis', 'stack', 'about', 'contact'];
 const footTools: PageKey[] = ['citizens', 'polis', 'nextcloud', 'stack', 'movements'];
-const footMore: PageKey[] = ['about', 'scope', 'team', 'contact', 'privacy'];
+const footMore: PageKey[] = ['about', 'contact', 'privacy'];
 // On a page that exists in every language the switcher keeps you on that page.
 const target: PageKey = page ?? 'home';
 ---

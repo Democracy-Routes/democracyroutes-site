@@ -5,6 +5,8 @@ import { site } from './site';
 const D = 'https://docs.democracyroutes.com';
 export const docsUrl = D;
 
+export const firstAssemblyUrl = `${D}/getting-started/first-assembly/`;
+
 export type LandingKey = 'citizens' | 'nextcloud' | 'stack' | 'polis' | 'movements';
 export const landingKeys: LandingKey[] = ['citizens', 'nextcloud', 'stack', 'polis', 'movements'];
 
@@ -24,7 +26,7 @@ export const landing: Record<LandingKey, {
     app: site.links.citizensApp,
     source: site.links.citizensSource,
     docs: [
-      `${D}/getting-started/first-assembly/`,
+      firstAssemblyUrl,
       `${D}/organizers/`,
       `${D}/privacy/consent/`,
       `${D}/admin/providers-egress/`,
@@ -84,7 +86,7 @@ export const landing: Record<LandingKey, {
     docsHome: `${D}/getting-started/`,
     source: site.links.citizensSource,
     docs: [
-      `${D}/getting-started/first-assembly/`,
+      firstAssemblyUrl,
       `${D}/organizers/concepts/`,
       `${D}/privacy/consent/`,
       `${D}/getting-started/standalone/`,

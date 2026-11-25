@@ -45,10 +45,10 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
       <h1>{p.h1}</h1>
       <p class="lede">{p.lede}</p>
       <p class="button-row">
-        {d.app && <a class="button button-primary" href={d.app} rel="noopener">{page === 'polis' ? s.home.tools[1].cta : s.home.tools[0].cta}</a>}
+        {d.app && <a class="button button-primary" href={d.app} rel="noopener">{page === 'polis' ? s.home.openPolis : s.home.openCitizens}</a>}
         <a class={d.app ? 'button' : 'button button-primary'} href={d.docsHome} rel="noopener">{L.ui.viewDocs}</a>
         <a class="button" href={d.source} rel="noopener">{s.ui.sourceOnGithub}</a>
-        <a class="button" href={href(lang, 'contact')}>{s.home.ctaButton}</a>
+        {page === 'stack' && <a class="button" href={href(lang, 'nextcloud')}>{L.nav.nextcloud}</a>}
       </p>
     </div>
     {d.scene !== null && <div class="lp-visual route-scene"><Scene n={d.scene} alt="" /></div>}
@@ -84,17 +84,6 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   </section>
 )}
 
-<section class="section">
-  <div class="wrap">
-    <h2 class="section-title">{p.featuresTitle}</h2>
-    <ul class="features">
-      {p.features.map((f, i) => (
-        <li class={`c${(i % 5) + 1}`}><h3>{f.title}</h3><p>{f.text}</p></li>
-      ))}
-    </ul>
-  </div>
-</section>
-
 {p.steps && (
   <section class={d.flow ? 'section' : 'section section-tint'}>
     <div class="wrap">
@@ -122,6 +111,19 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   </section>
 )}
 
+{p.features.length > 0 && (
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">{p.featuresTitle}</h2>
+    <ul class="features">
+      {p.features.map((f, i) => (
+        <li class={`c${(i % 5) + 1}`}><h3>{f.title}</h3><p>{f.text}</p></li>
+      ))}
+    </ul>
+  </div>
+</section>
+)}
+
 {p.sections.map((sec) => (
   <section class="section lp-prose">
     <div class="wrap lp-split">
@@ -134,7 +136,6 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <section class="section section-tint">
   <div class="wrap">
     <h2 class="section-title">{L.ui.docsTitle}</h2>
-    <p class="section-lede">{L.ui.docsLead}</p>
     <ul class="doc-links">
       {p.docs.map((doc, i) => (
         <li><a href={d.docs[i]} rel="noopener"><strong>{doc.label}</strong><span>{doc.text}</span></a></li>
@@ -162,16 +163,6 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
         <li class={`c${i + 1}`}><a href={href(lang, k)}><span class="tag">{L.pages[k].eyebrow}</span><strong>{L.pages[k].h1}</strong></a></li>
       ))}
     </ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="cta">
-      <h2>{p.ctaTitle}</h2>
-      <p>{p.ctaText}</p>
-      <p><a class="button button-primary" href={href(lang, 'contact')}>{s.home.ctaButton}</a></p>
-    </div>
   </div>
 </section>
 

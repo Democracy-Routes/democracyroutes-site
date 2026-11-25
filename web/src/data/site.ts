@@ -2,10 +2,9 @@
 export const site = {
   name: 'Democracy Routes',
   url: 'https://democracyroutes.com',
-  // TODO owner: real contact address.
-  email: 'TODO@democracyroutes.com',
-  // TODO owner: legal name and postal address of the data controller (shown on the privacy page).
-  controller: 'TODO: legal name and postal address',
+  contactUrl: 'https://www.linkedin.com/in/alessandro-aygun-suleyman-oppo/',
+  contactLabel: 'Alessandro Oppo · LinkedIn',
+  controller: '',
   links: {
     citizensApp: 'https://citizens.democracyroutes.com',
     citizensSource: 'https://github.com/Democracy-Routes/nextcloud-citizens',

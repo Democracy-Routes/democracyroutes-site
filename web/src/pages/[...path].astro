@@ -4,7 +4,7 @@ import Scene from '../components/Scene.astro';
 import Landing from '../components/Landing.astro';
 import { site, team, type Lang } from '../data/site';
 import { t, tl, href, allRoutes, isLanding, type PageKey } from '../i18n';
-import { docsUrl } from '../data/landing';
+import { firstAssemblyUrl } from '../data/landing';
 
 export function getStaticPaths() {
   return allRoutes().map(({ lang, page, path }) => ({
@@ -17,15 +17,12 @@ interface Props { lang: Lang; page: PageKey }
 const { lang, page } = Astro.props;
 const s = t[lang];
 const L = site.links;
-const toolLinks = [
-  { app: L.citizensApp, source: L.citizensSource },
-  { app: L.polisApp, source: L.polisSource },
-];
 const LT = tl[lang];
 const lp = isLanding(page) ? LT.pages[page] : null;
+if (page === 'scope' || page === 'team') {
+  return Astro.redirect(href(lang, 'about') + '#' + page, 301);
+}
 const head = page === 'home' || isLanding(page) ? null : s[page];
-const toolPages = ['citizens', 'polis'] as const;
-const deployLinks = [href(lang, 'nextcloud'), href(lang, 'stack'), docsUrl];
 ---
 <Base lang={lang} page={page} title={lp?.metaTitle ?? head?.title} description={lp?.metaDescription ?? head?.subtitle}>
   {isLanding(page) && <Landing lang={lang} page={page} />}
@@ -39,8 +36,7 @@ const deployLinks = [href(lang, 'nextcloud'), href(lang, 'stack'), docsUrl];
             <h1><span>{s.home.claim[0]}</span> <em>{s.home.claim[1]}</em></h1>
             <p class="lede">{s.home.lead}</p>
             <p class="button-row">
-              <a class="button button-primary" href={href(lang, 'about')}>{s.home.ctaAbout}</a>
-              <a class="button" href={href(lang, 'contact')}>{s.home.ctaContact}</a>
+              <a class="button button-primary" href="#route">{s.home.routeLink}</a>
             </p>
           </div>
           <div class="hero-tree"><div class="tree" role="img" aria-label={s.home.treeAlt}></div></div>
@@ -48,7 +44,7 @@ const deployLinks = [href(lang, 'nextcloud'), href(lang, 'stack'), docsUrl];
         <div class="bundle" aria-hidden="true"></div>
       </section>
 
-      <section class="section">
+      <section class="section" id="route">
         <div class="wrap">
           <h2 class="section-title">{s.home.routeTitle}</h2>
           <p class="section-lede">{s.home.routeLead}</p>
@@ -59,154 +55,83 @@ const deployLinks = [href(lang, 'nextcloud'), href(lang, 'stack'), docsUrl];
                 <div class="route-text">
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
+                  {i === 1 && <a href={href(lang, 'citizens')}>{LT.ui.more.replace('{name}', 'Citizens')}</a>}
+                  {i === 2 && <a href={href(lang, 'polis')}>{LT.ui.more.replace('{name}', 'Polis')}</a>}
                 </div>
                 <div class="route-scene"><Scene n={i as 0 | 1 | 2 | 3} alt={step.alt} /></div>
               </li>
             ))}
           </ol>
+          <p class="button-row route-actions">
+            <a class="button button-primary" href={firstAssemblyUrl}>{s.home.firstAssembly}</a>
+            <a class="button" href={href(lang, 'stack')}>{s.home.hosting}</a>
+          </p>
         </div>
       </section>
 
-      <section class="section section-tint">
-        <div class="wrap">
-          <h2 class="section-title">{s.home.toolsTitle}</h2>
-          <p class="section-lede">{s.home.toolsLead}</p>
-          <div class="tools">
-            {s.home.tools.map((tool, i) => (
-              <article class={`card tool tool-${i + 1}`}>
-                <p class="tag">{tool.tag}</p>
-                <h3>{tool.name}</h3>
-                <p>{tool.text}</p>
-                <p class="more"><a href={href(lang, toolPages[i])}>{LT.ui.more.replace('{name}', tool.name)}</a></p>
-                <p class="button-row">
-                  <a class="button button-primary" href={toolLinks[i].app} rel="noopener">{tool.cta}</a>
-                  <a class="button" href={toolLinks[i].source} rel="noopener">{s.ui.sourceOnGithub}</a>
-                </p>
-              </article>
-            ))}
-            <svg class="handover" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" /><path d="M15 24h18M26 16l8 8-8 8" /></svg>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap">
-          <h2 class="section-title">{LT.home.deployTitle}</h2>
-          <p class="section-lede">{LT.home.deployLead}</p>
-          <ul class="related">
-            {LT.home.cards.map((c, i) => (
-              <li class={`c${i + 3}`}><a href={deployLinks[i]}><strong>{c.title}</strong><span>{c.text}</span></a></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section class="band">
-        <div class="wrap why">
-          <div>
-            <h2 class="eyebrow">{s.home.whyTitle}</h2>
-            <p class="why-text">{s.home.why}</p>
-          </div>
-          <ul class="points">
-            {s.home.whyPoints.map((p, i) => <li class={`c${i + 1}`}>{p}</li>)}
-          </ul>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap">
-          <div class="cta">
-            <h2>{s.home.ctaTitle}</h2>
-            <p>{s.home.ctaText}</p>
-            <p><a class="button button-primary" href={href(lang, 'contact')}>{s.home.ctaButton}</a></p>
-          </div>
-        </div>
-      </section>
     </>
   )}
 
   {head && (
     <article class="wrap page">
       <header class="page-head">
-        <p class="eyebrow">{head.eyebrow}</p>
         <h1>{head.title}</h1>
         <p class="lede">{head.subtitle}</p>
       </header>
 
-      {(page === 'about' || page === 'privacy') && (
+      {page === 'privacy' && (
         <div class="page-cols">
           <div class="prose">
-            {s[page].blocks.map((b: any) =>
+            {s.privacy.blocks.map((b: any) =>
               b.h ? <h2>{b.h}</h2> : b.ul ? <ul>{b.ul.map((li: string) => <li>{li}</li>)}</ul> : <p set:html={b.p} />,
             )}
-            {page === 'privacy' && (
-              <dl class="facts">
-                <dt>{s.privacy.controllerLabel}</dt>
-                <dd>{site.name} — {site.controller}</dd>
+            <dl class="facts">
+                {site.controller && <><dt>{s.privacy.controllerLabel}</dt><dd>{site.controller}</dd></>}
                 <dt>{s.privacy.contactLabel}</dt>
-                <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
-              </dl>
-            )}
+                <dd><a href={site.contactUrl}>{site.contactLabel}</a></dd>
+            </dl>
           </div>
-          {page === 'about' && <aside class="page-aside" aria-hidden="true"><div class="tree"></div></aside>}
         </div>
       )}
 
-      {page === 'scope' && (
+      {page === 'about' && (
         <>
-          <section class="scope-do">
-            <h2>{s.scope.doTitle}</h2>
-            <ol class="do-list">
-              {s.scope.do.map((item, i) => <li class={`c${i + 1}`}><p set:html={item} /></li>)}
-            </ol>
+          <section id="team">
+            <h2>{s.team.title}</h2>
+            <ul class="team-grid">
+              {team.map((m, i) => (
+                <li class={`card member c${(i % 5) + 1}`}>
+                  {m.photo ? <img class="avatar" src={m.photo} alt={m.name} width="96" height="96" loading="lazy" /> : <span class="avatar" aria-hidden="true">{m.name.slice(0, 1).toUpperCase()}</span>}
+                  <h3>{m.name}</h3>
+                  <p class="role">{m.role[lang] ?? m.role.en}</p>
+                  <p>{m.bio[lang] ?? m.bio.en}</p>
+                  {m.links && <p class="member-links">{m.links.map((l) => <a href={l.url} rel="noopener">{l.label}</a>)}</p>}
+                </li>
+              ))}
+            </ul>
           </section>
-          <div class="scope-pair">
-            <section class="card">
-              <h2>{s.scope.forTitle}</h2>
-              <ul class="for-list">{s.scope.for.map((item) => <li>{item}</li>)}</ul>
-            </section>
-            <section class="card card-ink">
-              <h2>{s.scope.notTitle}</h2>
-              <ul class="not-list">{s.scope.not.map((item) => <li>{item}</li>)}</ul>
-            </section>
-          </div>
+          <section class="scope-how" id="scope">
+            <h2>{s.scope.forTitle}</h2>
+            <ul class="for-list">{s.scope.for.map((item) => <li>{item}</li>)}</ul>
+          </section>
           <section class="scope-how">
-            <h2>{s.scope.howTitle}</h2>
-            <p>{s.scope.how}</p>
+            <h2>{s.about.visionTitle}</h2>
+            <p>{s.about.vision}</p>
           </section>
         </>
-      )}
-
-      {page === 'team' && (
-        <ul class="team-grid">
-          {team.map((m, i) => (
-            <li class={`card member c${(i % 5) + 1}`}>
-              {m.photo ? <img class="avatar" src={m.photo} alt={m.name} width="96" height="96" loading="lazy" /> : <span class="avatar" aria-hidden="true">{m.name.slice(0, 1).toUpperCase()}</span>}
-              <h2>{m.name}</h2>
-              <p class="role">{m.role[lang] ?? m.role.en}</p>
-              <p>{m.bio[lang] ?? m.bio.en}</p>
-              {m.links && <p class="member-links">{m.links.map((l) => <a href={l.url} rel="noopener">{l.label}</a>)}</p>}
-            </li>
-          ))}
-        </ul>
       )}
 
       {page === 'contact' && (
         <div class="contact-grid">
           <section class="card c1">
-            <h2>{s.contact.emailTitle}</h2>
-            <p class="big"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+            <h2>{s.ui.nav.contact}</h2>
+            <p class="big"><a href={site.contactUrl}>{site.contactLabel}</a></p>
             <p>{s.contact.emailText}</p>
           </section>
           <section class="card c2">
             <h2>{s.contact.sourceTitle}</h2>
             <p class="big"><a href={L.github} rel="noopener">github.com/Democracy-Routes</a></p>
             <p>{s.contact.sourceText}</p>
-          </section>
-          <section class="card c3">
-            <h2>{s.contact.whereTitle}</h2>
-            <p class="big">{s.contact.whereBig}</p>
-            <p>{s.contact.whereText}</p>
           </section>
         </div>
       )}

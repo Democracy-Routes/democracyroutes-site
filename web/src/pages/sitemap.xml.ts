@@ -3,7 +3,7 @@ import { site, langs } from '../data/site';
 import { pageKeys, href } from '../i18n';
 
 export const GET: APIRoute = () => {
-  const urls = pageKeys
+  const urls = pageKeys.filter((page) => page !== 'scope' && page !== 'team')
     .flatMap((page) =>
       langs.map((lang) => {
         const alternates = langs
