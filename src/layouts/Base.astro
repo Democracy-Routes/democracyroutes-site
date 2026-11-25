@@ -1,0 +1,115 @@
+---
+import '../styles/site.css';
+import { site, langs, langNames, type Lang } from '../data/site';
+import { t, tl, href, isLanding, type PageKey } from '../i18n';
+import { docsUrl } from '../data/landing';
+
+interface Props { lang: Lang; page: PageKey | null; title?: string; description?: string }
+const { lang, page, title, description } = Astro.props;
+const s = t[lang];
+const fullTitle = page === 'home' || !title ? s.meta.homeTitle : `${title} — ${site.name}`;
+const desc = description ?? s.meta.description;
+const canonical = page ? site.url + href(lang, page) : null;
+const L = tl[lang];
+const label = (k: PageKey) => (k === 'stack' ? s.home.hosting : isLanding(k) ? L.nav[k] : k === 'scope' ? L.nav.scope : s.ui.nav[k as 'about']);
+const nav: PageKey[] = ['citizens', 'polis', 'stack', 'about', 'contact'];
+const footTools: PageKey[] = ['citizens', 'polis', 'nextcloud', 'stack', 'movements'];
+const footMore: PageKey[] = ['about', 'contact', 'privacy'];
+// On a page that exists in every language the switcher keeps you on that page.
+const target: PageKey = page ?? 'home';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c141f" media="(prefers-color-scheme: dark)" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {page && langs.map((l) => <link rel="alternate" hreflang={l} href={site.url + href(l, page)} />)}
+    {page && <link rel="alternate" hreflang="x-default" href={site.url + href('en', page)} />}
+    {!page && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={`${site.url}/og.png`} />
+    <meta property="og:locale" content={lang} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="/js/site.js" defer is:inline></script>
+    <slot name="head" />
+  </head>
+  <body class={`page-${page ?? 'error'}`}>
+    <a class="skip-link" href="#main">{s.ui.skip}</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={href(lang, 'home')}>
+          <svg class="mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+            <rect class="mark-bg" width="32" height="32" rx="8" />
+            <path class="mark-line" d="M16 26V15M16 19l-7-7M16 19l7-7" fill="none" stroke-width="2.4" stroke-linecap="round" />
+            <circle class="mark-a" cx="8.5" cy="11" r="3.4" /><circle class="mark-b" cx="16" cy="8" r="3.4" /><circle class="mark-c" cx="23.5" cy="11" r="3.4" />
+          </svg>
+          <span class="brand-name">Democracy Routes</span>
+        </a>
+        <nav class="site-nav" aria-label={s.ui.mainNav}>
+          <ul>
+            {nav.map((k) => (
+              <li><a href={href(lang, k)} aria-current={page === k ? 'page' : undefined}>{label(k)}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <details class="lang">
+          <summary aria-label={`${s.ui.language}: ${langNames[lang]}`}>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="8" /><path d="M2 10h16M10 2c2.800 2.400 2.800 13.600 0 16M10 2c-2.800 2.400-2.800 13.600 0 16" /></svg>
+            <span>{lang.toUpperCase()}</span>
+          </summary>
+          <ul>
+            {langs.map((l) => (
+              <li><a href={href(l, target)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{langNames[l]}</a></li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="bundle" aria-hidden="true"></div>
+      <div class="wrap footer-inner">
+        <div>
+          <p class="footer-brand">Democracy Routes</p>
+          <p class="footer-note">{s.ui.footerNote}<br />{s.ui.footerPrivacy} <a href={href(lang, 'privacy')}>{s.ui.nav.privacy}</a></p>
+        </div>
+        <nav aria-label={L.ui.footerTools}>
+          <p class="footer-head">{L.ui.footerTools}</p>
+          <ul class="footer-links">
+            {footTools.map((k) => <li><a href={href(lang, k)}>{label(k)}</a></li>)}
+            <li><a href={docsUrl} rel="noopener">{L.ui.documentation}</a></li>
+          </ul>
+        </nav>
+        <nav aria-label={L.ui.footerMore}>
+          <p class="footer-head">{L.ui.footerMore}</p>
+          <ul class="footer-links">
+            {footMore.map((k) => <li><a href={href(lang, k)}>{label(k)}</a></li>)}
+            <li><a href={site.links.github} rel="noopener">{s.ui.footer.org}</a></li>
+            <li><a href={site.links.licence} rel="noopener">{s.ui.footer.licence}</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="footer-head">{s.ui.language}</p>
+        <ul class="footer-langs">
+          {langs.map((l) => (
+            <li><a href={href(l, target)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{langNames[l]}</a></li>
+          ))}
+        </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

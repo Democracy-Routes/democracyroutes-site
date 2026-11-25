@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { langs, langNames } from '../data/site';
+import { t, href } from '../i18n';
+// One static 404 for every URL, so it cannot know the visitor's language:
+// it is in English and offers the way back in all five.
+const s = t.en;
+---
+<Base lang="en" page={null} title={s.ui.notFoundTitle}>
+  <article class="wrap page">
+    <header class="page-head">
+      <p class="eyebrow">404</p>
+      <h1>{s.ui.notFoundTitle}</h1>
+      <p class="lede">{s.ui.notFoundText}</p>
+    </header>
+    <p class="button-row">
+      {langs.map((l) => <a class={l === 'en' ? 'button button-primary' : 'button'} href={href(l, 'home')} hreflang={l} lang={l}>{l === 'en' ? s.ui.notFoundCta : langNames[l]}</a>)}
+    </p>
+  </article>
+</Base>

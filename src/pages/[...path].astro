@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.astro';
+import Landing from '../components/Landing.astro';
+import { site, team, type Lang } from '../data/site';
+import { t, tl, href, allRoutes, isLanding, type PageKey } from '../i18n';
+import { firstAssemblyUrl } from '../data/landing';
+
+export function getStaticPaths() {
+  return allRoutes().map(({ lang, page, path }) => ({
+    params: { path: path.replace(/^\/|\/$/g, '') || undefined },
+    props: { lang, page },
+  }));
+}
+
+interface Props { lang: Lang; page: PageKey }
+const { lang, page } = Astro.props;
+const s = t[lang];
+const L = site.links;
+const LT = tl[lang];
+const lp = isLanding(page) ? LT.pages[page] : null;
+if (page === 'scope' || page === 'team') {
+  return Astro.redirect(href(lang, 'about') + '#' + page, 301);
+}
+const head = page === 'home' || isLanding(page) ? null : s[page];
+---
+<Base lang={lang} page={page} title={lp?.metaTitle ?? head?.title} description={lp?.metaDescription ?? head?.subtitle}>
+  {isLanding(page) && <Landing lang={lang} page={page} />}
+
+  {page === 'home' && (
+    <>
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">{s.home.eyebrow}</p>
+            <h1><span>{s.home.claim[0]}</span> <em>{s.home.claim[1]}</em></h1>
+            <p class="lede">{s.home.lead}</p>
+            <p class="button-row">
+              <a class="button button-primary" href="#route">{s.home.routeLink}</a>
+            </p>
+          </div>
+          <div class="hero-tree"><div class="tree" role="img" aria-label={s.home.treeAlt}></div></div>
+        </div>
+        <div class="bundle" aria-hidden="true"></div>
+      </section>
+
+      <section class="section" id="route">
+        <div class="wrap">
+          <h2 class="section-title">{s.home.routeTitle}</h2>
+          <p class="section-lede">{s.home.routeLead}</p>
+          <ol class="route" data-route>
+            {s.home.steps.map((step, i) => (
+              <li class={`route-step c${i + 1}`} data-step>
+                <span class="station" aria-hidden="true">{i + 1}</span>
+                <div class="route-text">
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                  {i === 1 && <a href={href(lang, 'citizens')}>{LT.ui.more.replace('{name}', 'Citizens')}</a>}
+                  {i === 2 && <a href={href(lang, 'polis')}>{LT.ui.more.replace('{name}', 'Polis')}</a>}
+                </div>
+                <div class="route-scene"><Scene n={i as 0 | 1 | 2 | 3} alt={step.alt} /></div>
+              </li>
+            ))}
+          </ol>
+          <p class="button-row route-actions">
+            <a class="button button-primary" href={firstAssemblyUrl}>{s.home.firstAssembly}</a>
+            <a class="button" href={href(lang, 'stack')}>{s.home.hosting}</a>
+          </p>
+        </div>
+      </section>
+
+    </>
+  )}
+
+  {head && (
+    <article class="wrap page">
+      <header class="page-head">
+        <h1>{head.title}</h1>
+        <p class="lede">{head.subtitle}</p>
+      </header>
+
+      {page === 'privacy' && (
+        <div class="page-cols">
+          <div class="prose">
+            {s.privacy.blocks.map((b: any) =>
+              b.h ? <h2>{b.h}</h2> : b.ul ? <ul>{b.ul.map((li: string) => <li>{li}</li>)}</ul> : <p set:html={b.p} />,
+            )}
+            <dl class="facts">
+                {site.controller && <><dt>{s.privacy.controllerLabel}</dt><dd>{site.controller}</dd></>}
+                <dt>{s.privacy.contactLabel}</dt>
+                <dd><a href={site.contactUrl}>{site.contactLabel}</a></dd>
+            </dl>
+          </div>
+        </div>
+      )}
+
+      {page === 'about' && (
+        <>
+          <section id="team">
+            <h2>{s.team.title}</h2>
+            <ul class="team-grid">
+              {team.map((m, i) => (
+                <li class={`card member c${(i % 5) + 1}`}>
+                  {m.photo ? <img class="avatar" src={m.photo} alt={m.name} width="96" height="96" loading="lazy" /> : <span class="avatar" aria-hidden="true">{m.name.slice(0, 1).toUpperCase()}</span>}
+                  <h3>{m.name}</h3>
+                  <p class="role">{m.role[lang] ?? m.role.en}</p>
+                  <p>{m.bio[lang] ?? m.bio.en}</p>
+                  {m.links && <p class="member-links">{m.links.map((l) => <a href={l.url} rel="noopener">{l.label}</a>)}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section class="scope-how" id="scope">
+            <h2>{s.scope.forTitle}</h2>
+            <ul class="for-list">{s.scope.for.map((item) => <li>{item}</li>)}</ul>
+          </section>
+          <section class="scope-how">
+            <h2>{s.about.visionTitle}</h2>
+            <p>{s.about.vision}</p>
+          </section>
+        </>
+      )}
+
+      {page === 'contact' && (
+        <div class="contact-grid">
+          <section class="card c1">
+            <h2>{s.ui.nav.contact}</h2>
+            <p class="big"><a href={site.contactUrl}>{site.contactLabel}</a></p>
+            <p>{s.contact.emailText}</p>
+          </section>
+          <section class="card c2">
+            <h2>{s.contact.sourceTitle}</h2>
+            <p class="big"><a href={L.github} rel="noopener">github.com/Democracy-Routes</a></p>
+            <p>{s.contact.sourceText}</p>
+          </section>
+        </div>
+      )}
+    </article>
+  )}
+</Base>

@@ -1,0 +1,103 @@
+import type en from './en';
+
+const de: typeof en = {
+  slugs: { about: 'ueber-uns', scope: 'was-wir-tun', team: 'team', contact: 'kontakt', privacy: 'datenschutz' },
+  meta: {
+    homeTitle: 'Democracy Routes — vom Tisch zur Abstimmung',
+    description:
+      'Open-Source-Werkzeuge für Bürgerräte und Online-Konsultationen. An den Tischen zusammenkommen, berichten, online abstimmen, nachfassen.',
+  },
+  ui: {
+    skip: 'Zum Inhalt springen',
+    nav: { home: 'Start', about: 'Über uns', scope: 'Was wir tun', team: 'Team', contact: 'Kontakt', privacy: 'Datenschutz' },
+    mainNav: 'Hauptnavigation',
+    language: 'Sprache',
+    sourceOnGithub: 'Quellcode auf GitHub',
+    footerNote: 'Open Source, gemacht in Europa.',
+    footerPrivacy: 'Keine Cookies, kein Tracking.',
+    footer: { citizens: 'Citizens auf GitHub', polis: 'Polis auf GitHub', org: 'GitHub-Organisation', licence: 'Lizenz: AGPL-3.0' },
+    profile: 'Profil',
+    notFoundTitle: 'Diese Route endet hier',
+    notFoundText: 'Die gesuchte Seite gibt es nicht. Beginnen Sie wieder auf der Startseite.',
+    notFoundCta: 'Zur Startseite',
+  },
+  home: {
+    eyebrow: 'Zivilgesellschaftliche Open-Source-Werkzeuge',
+    claim: ['Vom Tisch', 'zur Abstimmung.'],
+    lead: "Democracy Routes entwickelt freie Software für Menschen, die Versammlungen organisieren. Mit Citizens können Sie jede Erkenntnis anhand der Wortbeiträge am Tisch prüfen. Mit Polis können Sie weitere Menschen einladen, über Vorschläge aus der Versammlung abzustimmen.",
+    routeLink: "Eine Versammlung Schritt für Schritt",
+    treeAlt: 'Der Baum von Democracy Routes: Hände und Symbole, die aus einem Netz von Wurzeln wachsen',
+    routeTitle: "Eine Versammlung zum letzten Bus",
+    routeLead: "Ein fiktives Beispiel aus einem Stadtteiltreffen zum Busverkehr am Abend.",
+    steps: [
+      { title: "An den Tischen zuhören", text: "Sobald alle am Tisch zustimmen, zeichnet ein Handy das Gespräch auf. Eine Person erzählt: „Meine Schicht endet um zehn. Der letzte Bus fährt um neun.“",
+        alt: 'Fünf runde Tische, an jedem sitzen Menschen um ein Telefon, das die Diskussion aufzeichnet.' },
+      { title: "Das Ergebnis prüfen", text: "Citizens hält die Lücke im Abendfahrplan in einem Entwurf fest. Die Versammlungsleitung liest die Aussage im Transkript nach und prüft den Befund, bevor sie ihn für den Bericht freigibt.",
+        alt: 'Linien von den fünf Tischen laufen in einem Bericht zusammen; jede Erkenntnis ist von einer prüfenden Person abgehakt.' },
+      { title: "Über einen Vorschlag abstimmen", text: "Die Gruppe schlägt eine spätere Fahrt vor. Damit auch Menschen mitreden können, die beim Treffen fehlten, stellt sie auf Polis den Vorschlag „Nach der Spätschicht soll noch ein Bus fahren“ zur Abstimmung. Wer den Link hat, kann zustimmen, ablehnen oder überspringen.",
+        alt: 'Eine Karte mit einer Aussage und den Schaltflächen Zustimmen, Ablehnen und Überspringen, dazu viele Menschen, die abstimmen.' },
+      { title: "Die Ergebnisse gemeinsam lesen", text: "Wer hat für den späteren Bus gestimmt? Wo gehen die Meinungen auseinander? Die Gruppe liest die Ergebnisse auf Polis zusammen mit dem Versammlungsbericht und entscheidet, was sie dem Verkehrsunternehmen vorschlägt.",
+        alt: 'Die Abstimmenden sammeln sich in drei Meinungsgruppen; ein Balken zeigt eine Aussage, der alle Gruppen zustimmen.' },
+    ],
+    firstAssembly: "Die erste Versammlung planen",
+    hosting: "Anleitungen & Hosting",
+    openCitizens: 'Citizens öffnen',
+    openPolis: 'Polis öffnen',
+  },
+  about: {
+    title: 'Über uns',
+    subtitle: "Alessandro Oppo gründete Democracy Routes 2023. Das Projekt hilft Gruppen zu verfolgen, was aus einem Vorschlag nach einer Versammlung wird.",
+    visionTitle: 'Die größere Vision',
+    vision: "Schon heute können Teilnehmende Aussagen im Transkript nachlesen und weitere Menschen über einen Vorschlag abstimmen lassen. Langfristig möchten wir Entscheidungen auch in den Monaten nach der Versammlung nachvollziehbar machen.",
+  },
+  scope: {
+    forTitle: 'Für wen',
+    for: [
+      'Kommunen und andere öffentliche Stellen',
+      'Zivilgesellschaftliche Organisationen und Vereine',
+      'Hochschulen und Forschungsgruppen',
+      'Beteiligungsfachleute und Moderierende',
+    ],
+  },
+  team: {
+    title: 'Team',
+    eyebrow: 'Die Menschen',
+    subtitle: 'Die Menschen hinter Democracy Routes.',
+  },
+  contact: {
+    title: 'Kontakt',
+    eyebrow: 'Schreiben Sie uns',
+    subtitle: 'Sie planen einen Bürgerrat, eine Konsultation oder ein Pilotprojekt? Schreiben Sie uns.',
+    emailText: "Wie viele Menschen kommen, in welcher Sprache findet das Treffen statt und wann ist es geplant?",
+    sourceTitle: 'Open Source',
+    sourceText: 'Issues und Pull Requests sind bei beiden Werkzeugen willkommen.',
+  },
+  privacy: {
+    title: 'Datenschutz',
+    eyebrow: 'Datenschutz',
+    subtitle: 'Diese Website verfolgt Sie nicht. Hier steht genau, was bei Ihrem Besuch geschieht.',
+    blocks: [
+      { h: 'Was diese Website nicht tut' },
+      {
+        ul: [
+          'Sie setzt keine Cookies und speichert nichts in Ihrem Browser.',
+          'Sie nutzt keine Analysewerkzeuge, keine Zählpixel und keine Werbung.',
+          'Sie lädt nichts von Dritten: Schriften, Bilder und Skripte kommen alle von unserem eigenen Server.',
+          'Sie hat keine Formulare, keine Konten und keinen Newsletter.',
+        ],
+      },
+      { h: 'Was unser Server erhält' },
+      { p: 'Um Ihnen eine Seite zu senden, erhält unser Server zwangsläufig Ihre IP-Adresse und die technischen Angaben der Anfrage, etwa die angeforderte Seite und den Browsertyp. Wir verwenden sie nur, um die Seite auszuliefern und den Server sicher zu betreiben (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Serverprotokolle werden nach 14 Tagen automatisch gelöscht, und wir führen sie mit keinen anderen Daten zusammen.' },
+      { h: 'Wenn Sie uns schreiben' },
+      { p: 'Wenn Sie uns eine E-Mail senden, verwenden wir Ihre Adresse und Ihre Nachricht nur, um Ihnen zu antworten (Art. 6 Abs. 1 lit. b oder f DSGVO). Wir bewahren den Schriftwechsel so lange auf, wie das Gespräch es erfordert, und Sie können jederzeit die Löschung verlangen.' },
+      { h: 'Links zu anderen Diensten' },
+      { p: 'Diese Website verlinkt auf die Anwendungen Citizens und Polis sowie auf unseren Code bei GitHub. Sobald Sie einem Link folgen, verarbeiten diese Dienste Daten nach ihren eigenen Bedingungen; GitHub wird von GitHub, Inc. betrieben. Solange Sie nur diese Website lesen, wird nichts an sie übermittelt.' },
+      { h: 'Ihre Rechte' },
+      { p: 'Nach der DSGVO können Sie Auskunft über Ihre personenbezogenen Daten, deren Berichtigung oder Löschung sowie die Einschränkung der Verarbeitung verlangen und der Verarbeitung widersprechen. Sie können sich außerdem bei der Datenschutzaufsichtsbehörde Ihres Landes beschweren. Um diese Rechte auszuüben, nutzen Sie den unten angegebenen Kontakt.' },
+      { h: 'Wer verantwortlich ist' },
+    ],
+    controllerLabel: 'Verantwortlicher',
+    contactLabel: 'Kontakt',
+  },
+};
+export default de;

@@ -1,0 +1,103 @@
+import type en from './en';
+
+const es: typeof en = {
+  slugs: { about: 'quienes-somos', scope: 'que-hacemos', team: 'equipo', contact: 'contacto', privacy: 'privacidad' },
+  meta: {
+    homeTitle: 'Democracy Routes — de la mesa al voto',
+    description:
+      'Herramientas de código abierto para asambleas ciudadanas y consultas en línea. Reunirse en las mesas, elaborar el informe, votar en línea, dar seguimiento.',
+  },
+  ui: {
+    skip: 'Ir al contenido',
+    nav: { home: 'Inicio', about: 'Quiénes somos', scope: 'Qué hacemos', team: 'Equipo', contact: 'Contacto', privacy: 'Privacidad' },
+    mainNav: 'Principal',
+    language: 'Idioma',
+    sourceOnGithub: 'Código en GitHub',
+    footerNote: 'Código abierto, hecho en Europa.',
+    footerPrivacy: 'Sin cookies, sin rastreo.',
+    footer: { citizens: 'Citizens en GitHub', polis: 'Polis en GitHub', org: 'Organización en GitHub', licence: 'Licencia: AGPL-3.0' },
+    profile: 'Perfil',
+    notFoundTitle: 'Esta ruta termina aquí',
+    notFoundText: 'La página que buscas no existe. Vuelve a empezar desde el inicio.',
+    notFoundCta: 'Volver al inicio',
+  },
+  home: {
+    eyebrow: 'Herramientas cívicas de código abierto',
+    claim: ['De la mesa', 'al voto.'],
+    lead: "Democracy Routes desarrolla herramientas de código abierto para quienes organizan asambleas. Con Citizens puedes comprobar cada conclusión leyendo lo que se dijo en las mesas. Con Polis puedes invitar a otras personas a votar las propuestas que surgieron en la reunión.",
+    routeLink: "Ver cómo funciona una asamblea",
+    treeAlt: 'El árbol de Democracy Routes: manos y símbolos que crecen de una red de raíces',
+    routeTitle: "Una asamblea sobre el último autobús",
+    routeLead: "Un ejemplo ficticio de una reunión vecinal sobre el transporte nocturno.",
+    steps: [
+      { title: "Escuchar en las mesas", text: "Cuando todas las personas de la mesa dan su consentimiento, un teléfono graba la conversación. Una de ellas cuenta: «Mi turno termina a las diez. El último autobús pasa a las nueve».",
+        alt: 'Cinco mesas redondas, cada una con personas sentadas alrededor de un teléfono que graba el debate.' },
+      { title: "Comprobar la conclusión", text: "Citizens redacta una conclusión provisional sobre el problema del horario. La persona que organiza la reunión busca las palabras exactas en la transcripción y comprueba la conclusión antes de aprobarla para el informe.",
+        alt: 'Las líneas de las cinco mesas convergen en un informe; cada conclusión lleva la marca de quien la revisó.' },
+      { title: "Someter una propuesta a votación", text: "El grupo propone un servicio más tarde. Para consultar también a quienes faltaron, publica en Polis «Añadir un autobús después del turno de noche». Quien tenga el enlace puede votar a favor, en contra o pasar.",
+        alt: 'Una tarjeta con una afirmación y los botones de acuerdo, en desacuerdo y pasar, y muchas personas votando.' },
+      { title: "Leer los resultados en grupo", text: "¿Quiénes apoyan el autobús entre las personas que votaron? ¿En qué discrepan? El grupo lee los resultados de Polis junto al informe antes de decidir qué pedir a la empresa de transporte.",
+        alt: 'Quienes votan se agrupan en tres grupos de opinión; una barra muestra una afirmación que comparten todos los grupos.' },
+    ],
+    firstAssembly: "Prepara tu primera asamblea",
+    hosting: "Guías e instalación",
+    openCitizens: 'Abrir Citizens',
+    openPolis: 'Abrir Polis',
+  },
+  about: {
+    title: 'Quiénes somos',
+    subtitle: "Alessandro Oppo fundó Democracy Routes en 2023. El proyecto ayuda a los grupos a seguir el recorrido de una idea después de plantearla en una reunión.",
+    visionTitle: 'Una visión más amplia',
+    vision: "Hoy se pueden consultar las palabras que respaldan una conclusión y abrir una propuesta a votación. Queremos que quienes participan también puedan seguir la decisión durante los meses posteriores.",
+  },
+  scope: {
+    forTitle: 'Para quién',
+    for: [
+      'Ayuntamientos y otros organismos públicos',
+      'Organizaciones cívicas y asociaciones',
+      'Universidades y grupos de investigación',
+      'Profesionales de la participación y personas facilitadoras',
+    ],
+  },
+  team: {
+    title: 'Equipo',
+    eyebrow: 'Las personas',
+    subtitle: 'Las personas detrás de Democracy Routes.',
+  },
+  contact: {
+    title: 'Contacto',
+    eyebrow: 'Escríbenos',
+    subtitle: '¿Estás preparando una asamblea, una consulta o un piloto? Escríbenos.',
+    emailText: "¿Cuántas personas asistirán, en qué idioma se hablará y cuándo será la reunión?",
+    sourceTitle: 'Código abierto',
+    sourceText: 'Las incidencias y las pull requests son bienvenidas en ambas herramientas.',
+  },
+  privacy: {
+    title: 'Privacidad',
+    eyebrow: 'Privacidad',
+    subtitle: 'Este sitio web no te rastrea. Esto es exactamente lo que ocurre cuando lo visitas.',
+    blocks: [
+      { h: 'Lo que este sitio no hace' },
+      {
+        ul: [
+          'No instala cookies ni guarda nada en tu navegador.',
+          'No usa analítica, píxeles de seguimiento ni publicidad.',
+          'No carga nada de terceros: las fuentes, las imágenes y los scripts salen todos de nuestro propio servidor.',
+          'No tiene formularios, cuentas ni boletín.',
+        ],
+      },
+      { h: 'Lo que recibe nuestro servidor' },
+      { p: 'Para enviarte una página, nuestro servidor recibe necesariamente tu dirección IP y los datos técnicos de la petición, como la página solicitada y el tipo de navegador. Los usamos únicamente para entregar la página y mantener seguro el servidor (interés legítimo, art. 6.1.f del RGPD). Los registros del servidor se borran automáticamente a los 14 días y no los combinamos con ningún otro dato.' },
+      { h: 'Si nos escribes' },
+      { p: 'Cuando nos envías un correo, usamos tu dirección y lo que escribes únicamente para responderte (art. 6.1.b o f del RGPD). Conservamos la correspondencia el tiempo que requiera la conversación, y puedes pedirnos que la borremos en cualquier momento.' },
+      { h: 'Enlaces a otros servicios' },
+      { p: 'Este sitio enlaza con las aplicaciones Citizens y Polis y con nuestro código en GitHub. Una vez que sigues el enlace, esos servicios tratan los datos según sus propias condiciones; GitHub está gestionado por GitHub, Inc. Mientras solo leas este sitio, no se les envía nada.' },
+      { h: 'Tus derechos' },
+      { p: 'El RGPD te permite solicitar el acceso a tus datos personales, su rectificación o supresión y la limitación de su tratamiento, y oponerte a dicho tratamiento. También puedes presentar una reclamación ante la autoridad de protección de datos de tu país. Para ejercer estos derechos, utiliza el enlace de contacto que aparece abajo.' },
+      { h: 'Quién es responsable' },
+    ],
+    controllerLabel: 'Responsable del tratamiento',
+    contactLabel: 'Contacto',
+  },
+};
+export default es;
