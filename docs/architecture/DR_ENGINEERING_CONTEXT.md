@@ -6,4 +6,4 @@ The site branch can be built and reviewed independently of the running website. 
 
 ## November 2026 restructure
 
-Source changes are on `site/assembly-route`. Local static builds generate the localized pages and compatibility redirects. The production container requires a separate release. Contact and controller details are maintained in `web/src/data/site.ts`.
+Commit `822a043` on `site/assembly-route` went live on democracyroutes.com on 25 November 2026. All five public homepages, ten compatibility redirects and destinations, the sitemap and the animation script were verified after deployment. The previous production image is tagged locally as `democracyroutes-web:before-assembly-route`. Contact and controller details are maintained in `web/src/data/site.ts`.
