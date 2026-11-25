@@ -1,0 +1,433 @@
+---
+// Step-by-step drawings for the product pages: c-* follow the Citizens app, p-* the Polis
+// fork, m-* the movements page. Like Scene.astro they are finished static pictures with
+// no text; site.js animates how they assemble (data-a) and CSS runs the small loops
+// (.rec, .ring, .scanline, .swipe).
+import Ph from './Ph.astro';
+interface Props { id: string; alt?: string }
+const { id, alt = '' } = Astro.props;
+
+function rng(seed: number) {
+  let a = seed;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rand = rng(id.length * 31 + id.charCodeAt(2) * 7);
+const f = (x: number) => Math.round(x * 10) / 10;
+const ring = (cx: number, cy: number, r: number, n: number, phase = 0) =>
+  Array.from({ length: n }, (_, k) => {
+    const a = (k / n) * Math.PI * 2 + phase;
+    return { x: f(cx + Math.cos(a) * r), y: f(cy + Math.sin(a) * r) };
+  });
+const tick = (cx: number, cy: number, s = 1) => `M${f(cx - 5 * s)} ${f(cy + 0.500 * s)}l${f(3.600 * s)} ${f(3.600 * s)} ${f(7 * s)}${f(-7.400 * s)}`;
+const cross = (cx: number, cy: number, s = 1) => `M${f(cx - 5 * s)} ${f(cy - 5 * s)}l${10 * s} ${10 * s}M${f(cx + 5 * s)} ${f(cy - 5 * s)}l${-10 * s} ${10 * s}`;
+
+// QR pattern
+const qr = Array.from({ length: 49 }, (_, i) => ({ c: i % 7, r: Math.floor(i / 7), on: rand() > 0.45 }))
+  .filter((q) => q.on || (q.c < 2 && q.r < 2) || (q.c > 4 && q.r < 2) || (q.c < 2 && q.r > 4));
+
+// movements: 24 people, first in one plenary ring, then at four tables
+const plenary = ring(240, 160, 122, 24, 0.130);
+const mTables = [[120, 100, 1], [360, 100, 2], [120, 226, 4], [360, 226, 5]];
+const seated = mTables.flatMap(([cx, cy, c], t) => ring(cx, cy, 44, 6, t * 0.600).map((p, k) => ({ ...p, c, from: plenary[t * 6 + k] })));
+const speakers = [2, 9, 15, 20];
+
+// polis report: three statements x three groups
+const bars = [0, 1, 2].map(() => [0, 1, 2].map(() => { const a = 0.250 + rand() * 0.600; const d = (1 - a) * (0.300 + rand() * 0.500); return { a, d }; }));
+bars[0] = [{ a: 0.860, d: 0.080 }, { a: 0.800, d: 0.100 }, { a: 0.780, d: 0.120 }];
+bars[1] = [{ a: 0.820, d: 0.100 }, { a: 0.180, d: 0.720 }, { a: 0.500, d: 0.300 }];
+---
+<svg class="scene" viewBox="0 0 480 320" role={alt ? 'img' : 'presentation'} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'} data-scene>
+  {id === 'c-plan' && (
+    <g>
+      <rect class="f-surface s-ink" x="34" y="28" width="412" height="264" rx="14" stroke-width="2.5" data-a="fade" />
+      <path class="s-line" d="M84 82H396" fill="none" stroke-width="4" stroke-linecap="round" data-a="draw" data-d="200" />
+      {[0, 1, 2].map((i) => (
+        <g>
+          <circle class={`f${i + 1}`} cx={110 + i * 130} cy="82" r="11" data-a="pop" data-d={400 + i * 220} />
+          <g data-a="fade" data-d={600 + i * 220}>
+            <rect class="f-tint s-line" x={62 + i * 130} y="112" width="96" height="150" rx="10" stroke-width="1.5" />
+            <rect class="f-ink" x={74 + i * 130} y="126" width="44" height="7" rx="3.500" />
+            <rect class="f-muted soft" x={74 + i * 130} y="142" width="72" height="6" rx="3" />
+            <rect class="f-muted soft" x={74 + i * 130} y="154" width="58" height="6" rx="3" />
+          </g>
+        </g>
+      ))}
+      {/* the three ways to run a room: all tables at once, each on its own time, one plenary */}
+      {[0, 1, 2].map((k) => <circle class="s1" cx={84 + k * 26} cy="222" r="9" fill="none" stroke-width="3" data-a="pop" data-d="1300" />)}
+      {[0, 1, 2].map((k) => <circle class="s2" cx={214 + k * 26} cy={212 + k * 10} r="9" fill="none" stroke-width="3" data-a="pop" data-d={1450 + k * 160} />)}
+      <circle class="s3" cx="370" cy="222" r="24" fill="none" stroke-width="3" data-a="pop" data-d="1900" />
+      {ring(370, 222, 13, 5).map((p) => <circle class="f3" cx={p.x} cy={p.y} r="3.200" data-a="pop" data-d="2050" />)}
+    </g>
+  )}
+
+  {id === 'c-join' && (
+    <g>
+      {[[52, 40], [52, 190], [384, 40], [384, 190]].map(([x, y], i) => (
+        <g>
+          <path class={`s${[1, 4, 2, 5][i]}`} d={`M${x + 22} ${y + 39}L240 150`} fill="none" stroke-width="2.500" stroke-dasharray="2 7" stroke-linecap="round" data-a="fade" data-d={700 + i * 250} />
+          <Ph x={x} y={y} a="pop" d={500 + i * 250}>
+            <g data-a="pop" data-d={1100 + i * 250}>
+              <circle class="f3" cx={x + 22} cy={y + 39} r="11" />
+              <path class="s-surface" d={tick(x + 21, y + 39, 0.900)} fill="none" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </Ph>
+        </g>
+      ))}
+      <Ph x={180} y={34} w={120} h={232} a="fade" d={0}>
+        <rect class="f-ink" x="214" y="62" width="40" height="7" rx="3.500" />
+        {qr.map((q) => <rect class="f-ink" x={198 + q.c * 12} y={98 + q.r * 12} width="10" height="10" rx="2" />)}
+        <rect class="f2 scanline" x="194" y="96" width="92" height="4" rx="2" />
+        <rect class="f-muted soft" x="206" y="204" width="68" height="6" rx="3" />
+        <rect class="f-muted soft" x="218" y="218" width="44" height="6" rx="3" />
+      </Ph>
+    </g>
+  )}
+
+  {id === 'c-consent' && (
+    <g>
+      <Ph x={56} y={24} w={150} h={272} a="fade" d={0}>
+        <rect class="f-ink" x="80" y="58" width="60" height="8" rx="4" />
+        {[0, 1, 2, 3].map((k) => <rect class="f-muted soft" x="80" y={80 + k * 14} width={[102, 96, 100, 62][k]} height="6" rx="3" />)}
+        {[0, 1].map((k) => (
+          <g>
+            <rect class="f-surface s-ink" x="80" y={150 + k * 34} width="20" height="20" rx="5" stroke-width="2" />
+            <rect class="f-muted soft" x="110" y={157 + k * 34} width="70" height="6" rx="3" />
+            <path class="s3" d={tick(90, 160 + k * 34, 0.900)} fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" data-a="draw" data-d={700 + k * 450} />
+          </g>
+        ))}
+        <rect class="f-ink" x="80" y="236" width="102" height="26" rx="13" data-a="pop" data-d="1700" />
+      </Ph>
+      {[0, 1, 2, 3, 4, 5].map((i) => {
+        const x = 286 + (i % 3) * 58, y = 110 + Math.floor(i / 3) * 86;
+        return (
+          <g>
+            <circle class="s-line" cx={x} cy={y} r="19" fill="none" stroke-width="2.500" stroke-dasharray="3 5" />
+            <g data-a="pop" data-d={1900 + i * 200}>
+              <circle class={`f${(i % 5) + 1}`} cx={x} cy={y} r="19" />
+              <path class="s-surface" d={tick(x - 1, y, 1.100)} fill="none" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </g>
+        );
+      })}
+    </g>
+  )}
+
+  {id === 'c-record' && (
+    <g>
+      <path class="s-line" d="M256 30V290" fill="none" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" />
+      {/* one plenary, several phones */}
+      <circle class="s2" cx="128" cy="160" r="98" fill="none" stroke-width="2.500" stroke-dasharray="4 7" stroke-linecap="round" data-a="fade" />
+      {ring(128, 160, 98, 16, 0.200).map((p, k) => <circle class="f2" cx={p.x} cy={p.y} r="8" data-a="pop" data-d={100 + k * 45} />)}
+      {[[88, 112], [146, 126], [104, 180]].map(([x, y], i) => (
+        <Ph x={x} y={y} w={26} h={46} a="pop" d={900 + i * 180}>
+          <circle class="s1 ring" cx={x + 13} cy={y + 21} r="6" fill="none" stroke-width="2" />
+          <circle class="f1 rec" cx={x + 13} cy={y + 21} r="4" />
+        </Ph>
+      ))}
+      {/* or one phone per table */}
+      {[[372, 92, 1], [330, 226, 4], [420, 220, 5]].map(([cx, cy, c], i) => (
+        <g>
+          <circle class={`f-surface s${c}`} cx={cx} cy={cy} r="24" stroke-width="3" data-a="pop" data-d={400 + i * 200} />
+          {ring(cx, cy, 39, 5, i).map((p, k) => <circle class={`f${c}`} cx={p.x} cy={p.y} r="6.500" data-a="pop" data-d={600 + i * 200 + k * 50} />)}
+          <g data-a="fade" data-d={900 + i * 200}>
+            <rect class="f-ink" x={cx - 7} y={cy - 12} width="14" height="24" rx="3.500" />
+            <circle class="f1 rec" cx={cx} cy={cy - 3} r="3" />
+          </g>
+        </g>
+      ))}
+    </g>
+  )}
+
+  {id === 'c-live' && (
+    <g>
+      <rect class="f-surface s-ink" x="28" y="28" width="424" height="264" rx="14" stroke-width="2.500" data-a="fade" />
+      <rect class="f-ink" x="50" y="46" width="70" height="8" rx="4" data-a="fade" />
+      {[0, 1, 2, 3].map((i) => {
+        const y = 84 + i * 50, dead = i === 2;
+        return (
+          <g data-a="fade" data-d={200 + i * 150}>
+            <path class="s-line" d={`M50 ${y + 30}H430`} fill="none" stroke-width="1.500" />
+            <circle class={`f${[1, 2, 3, 4][i]}`} cx="62" cy={y + 6} r="9" />
+            <rect class="f-muted soft" x="82" y={y + 2} width="52" height="7" rx="3.500" />
+            <rect class="f-tint" x="156" y={y} width="150" height="12" rx="6" />
+            <rect class={dead ? 'f4' : 'f3'} x="156" y={y} width={[132, 110, 64, 142][i]} height="12" rx="6" data-a="wipe" data-d={600 + i * 150} />
+            <rect class="s-ink" x="330" y={y - 1} width="30" height="14" rx="3.500" fill="none" stroke-width="2" />
+            <rect class="f-ink" x="361" y={y + 3} width="3" height="6" rx="1" />
+            <rect class={dead ? 'f1 rec' : 'f3'} x="333" y={y + 2} width={dead ? 5 : [22, 16, 5, 19][i]} height="8" rx="1.500" />
+            {!dead && <circle class="f3" cx="412" cy={y + 6} r="7" />}
+          </g>
+        );
+      })}
+      {/* table 3: the phone died, another one takes over */}
+      <circle class="f1" cx="412" cy="190" r="7" data-a="fade" data-d="650" />
+      <g data-a="pop" data-d="2000">
+        <rect class="f-ink" x="384" y="170" width="22" height="38" rx="5" />
+        <rect class="f-surface" x="387" y="174" width="16" height="30" rx="3" />
+        <circle class="f3" cx="412" cy="190" r="11" />
+        <path class="s-surface" d={tick(411, 190, 0.900)} fill="none" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+  )}
+
+  {id === 'c-findings' && (
+    <g>
+      {[0, 1, 2, 3, 4].map((i) => {
+        const left = i % 2 === 0, x = left ? 30 : 62, y = 30 + i * 54, c = [1, 2, 1, 4, 2][i];
+        return (
+          <g data-a="fade" data-d={i * 160}>
+            <rect class="f-surface s-line" x={x} y={y} width="150" height="42" rx="12" stroke-width="1.500" />
+            <circle class={`f${c}`} cx={x + 16} cy={y + 14} r="6" />
+            <rect class="f-muted soft" x={x + 30} y={y + 11} width="98" height="6" rx="3" />
+            <rect class={i === 0 ? 'f-muted soft' : `f${c}`} x={x + 30} y={y + 24} width={[70, 84, 60, 90, 76][i]} height="6" rx="3" />
+          </g>
+        );
+      })}
+      {[[212, 105, 300, 92], [180, 213, 300, 108], [212, 159, 300, 222], [212, 267, 300, 238]].map(([x1, y1, x2, y2], i) => (
+        <path class="s-muted" d={`M${x1} ${y1}C${x1 + 50} ${y1} ${x2 - 50} ${y2} ${x2} ${y2}`} fill="none" stroke-width="2" stroke-linecap="round" data-a="draw" data-d={1000 + i * 180} />
+      ))}
+      {[0, 1].map((j) => (
+        <g data-a="pop" data-d={1500 + j * 300}>
+          <rect class="f-surface s-ink" x="300" y={56 + j * 130} width="152" height="88" rx="12" stroke-width="2.500" />
+          <rect class="f-ink" x="316" y={72 + j * 130} width="60" height="8" rx="4" />
+          <rect class="f-muted soft" x="316" y={90 + j * 130} width="118" height="6" rx="3" />
+          <rect class="f-muted soft" x="316" y={102 + j * 130} width="84" height="6" rx="3" />
+          {[[2, 4], [1, 2]][j].map((c, k) => <circle class={`f${c}`} cx={321 + k * 15} cy={126 + j * 130} r="5" />)}
+        </g>
+      ))}
+    </g>
+  )}
+
+  {id === 'c-review' && (
+    <g>
+      {[0, 1, 2].map((i) => {
+        const y = 34 + i * 88;
+        return (
+          <g>
+            <g data-a="fade" data-d={i * 180}>
+              <rect class="f-surface s-ink" x="40" y={y} width="330" height="72" rx="12" stroke-width="2.500" />
+              <rect class="f-ink" x="58" y={y + 16} width="70" height="8" rx="4" />
+              <rect class="f-muted soft" x="58" y={y + 34} width="250" height="6" rx="3" />
+              <rect class="f-muted soft" x="58" y={y + 48} width="180" height="6" rx="3" />
+            </g>
+            {i === 0 && (
+              <g data-a="pop" data-d="900">
+                <circle class="f3" cx="416" cy={y + 36} r="24" />
+                <path class="s-surface" d={tick(415, y + 36, 1.700)} fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            )}
+            {i === 1 && (
+              <g>
+                <rect class="f4" x="58" y={y + 48} width="220" height="6" rx="3" data-a="wipe" data-d="1500" />
+                <g data-a="pop" data-d="1300">
+                  <circle class="f4" cx="416" cy={y + 36} r="24" />
+                  <path class="s-surface" d={`M406 ${y + 46}l3-9 14-14 6 6-14 14z`} fill="none" stroke-width="3" stroke-linejoin="round" />
+                </g>
+              </g>
+            )}
+            {i === 2 && (
+              <g>
+                <path class="s1" d={`M52 ${y + 36}H358`} fill="none" stroke-width="3" stroke-linecap="round" data-a="draw" data-d="2100" />
+                <g data-a="pop" data-d="1900">
+                  <circle class="f1" cx="416" cy={y + 36} r="24" />
+                  <path class="s-surface" d={cross(416, y + 36, 1.500)} fill="none" stroke-width="4" stroke-linecap="round" />
+                </g>
+              </g>
+            )}
+          </g>
+        );
+      })}
+    </g>
+  )}
+
+  {id === 'c-report' && (
+    <g>
+      {[[70, 96], [70, 216]].map(([x, y], i) => (
+        <path class="s2" d={`M190 ${130 + i * 30}C140 ${130 + i * 30} 140 ${y} ${x + 26} ${y}`} fill="none" stroke-width="3" stroke-linecap="round" data-a="draw" data-d={900 + i * 150} />
+      ))}
+      <path class="s1" d="M290 145C330 145 320 160 356 160" fill="none" stroke-width="3" stroke-linecap="round" data-a="draw" data-d="1500" />
+      <g data-a="fade">
+        <rect class="f-surface s-ink" x="190" y="34" width="100" height="150" rx="10" stroke-width="2.500" />
+        <rect class="f-ink" x="204" y="50" width="44" height="8" rx="4" />
+        {[0, 1, 2, 3].map((k) => <rect class="f-muted soft" x="204" y={70 + k * 13} width={[72, 64, 70, 40][k]} height="6" rx="3" />)}
+      </g>
+      <g data-a="pop" data-d="500">
+        <circle class="f3" cx="262" cy="154" r="16" />
+        <path class="s-surface" d={tick(261, 154, 1.200)} fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      {[0, 1, 2].map((k) => <rect class={`f${[1, 4, 2][k]}`} x={186 + k * 38} y="206" width="32" height="16" rx="8" data-a="pop" data-d={600 + k * 120} />)}
+      {[[48, 58], [48, 178]].map(([x, y], i) => (
+        <Ph x={x} y={y} a="pop" d={1200 + i * 150}>
+          <rect class="f-ink" x={x + 10} y={y + 16} width="16" height="4" rx="2" />
+          <rect class="f-muted soft" x={x + 10} y={y + 26} width="24" height="4" rx="2" />
+          <rect class="f-muted soft" x={x + 10} y={y + 34} width="20" height="4" rx="2" />
+          <circle class="f3" cx={x + 30} cy={y + 56} r="6" />
+        </Ph>
+      ))}
+      <g data-a="pop" data-d="1800">
+        <rect class="f-surface s-ink" x="356" y="96" width="96" height="128" rx="12" stroke-width="2.500" />
+        <rect class="f-muted soft" x="370" y="114" width="68" height="6" rx="3" />
+        <rect class="f-muted soft" x="370" y="126" width="50" height="6" rx="3" />
+        <circle class="f3" cx="380" cy="190" r="11" /><circle class="f1" cx="404" cy="190" r="11" /><circle class="f-tint s-line" cx="428" cy="190" r="10" stroke-width="2" />
+      </g>
+    </g>
+  )}
+
+  {id === 'p-statements' && (
+    <g>
+      <g data-a="fade">
+        <rect class="f-surface s-ink" x="36" y="44" width="150" height="232" rx="12" stroke-width="2.500" />
+        <rect class="f-ink" x="54" y="62" width="56" height="8" rx="4" />
+      </g>
+      {[0, 1, 2].map((j) => (
+        <g data-a="fade" data-d={200 + j * 150}>
+          <rect class="f-muted soft" x="54" y={96 + j * 56} width="78" height="6" rx="3" />
+          <rect class="f-muted soft" x="54" y={108 + j * 56} width="52" height="6" rx="3" />
+          <circle class="f3" cx="160" cy={104 + j * 56} r="10" />
+          <path class="s-surface" d={tick(159, 104 + j * 56, 0.850)} fill="none" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      ))}
+      {[0, 1, 2].map((j) => (
+        <g>
+          <path class={`s${[1, 2, 5][j]}`} d={`M186 ${104 + j * 56}C230 ${104 + j * 56} 230 ${82 + j * 78} 276 ${82 + j * 78}`} fill="none" stroke-width="3.500" stroke-linecap="round" data-a="draw" data-d={800 + j * 200} />
+          <g data-a="pop" data-d={1300 + j * 200}>
+            <rect class="f-surface s-ink" x="276" y={52 + j * 78} width="168" height="60" rx="12" stroke-width="2.500" />
+            <rect class={`f${[1, 2, 5][j]}`} x="276" y={62 + j * 78} width="5" height="40" rx="2.500" />
+            <rect class="f-muted soft" x="296" y={72 + j * 78} width="124" height="7" rx="3.500" />
+            <rect class="f-muted soft" x="296" y={86 + j * 78} width="84" height="7" rx="3.500" />
+          </g>
+        </g>
+      ))}
+    </g>
+  )}
+
+  {id === 'p-vote' && (
+    <g>
+      <g data-a="pop" data-d="600"><circle class="f1 hull" cx="84" cy="150" r="46" /><path class="s1" d={cross(84, 150, 2)} fill="none" stroke-width="5" stroke-linecap="round" /></g>
+      <g data-a="pop" data-d="800"><circle class="f3 hull" cx="396" cy="150" r="46" /><path class="s3" d={tick(394, 150, 2.200)} fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <Ph x={164} y={14} w={152} h={292} a="fade" d={0}>
+        <rect class="f-ink" x="190" y="46" width="50" height="7" rx="3.500" />
+        <rect class="f-tint s-line" x="194" y="78" width="92" height="120" rx="12" stroke-width="1.500" />
+        <g class="swipe">
+          <rect class="f-surface s-ink" x="190" y="72" width="100" height="128" rx="12" stroke-width="2.500" />
+          <rect class="f-muted soft" x="204" y="92" width="72" height="7" rx="3.500" />
+          <rect class="f-muted soft" x="204" y="106" width="64" height="7" rx="3.500" />
+          <rect class="f-muted soft" x="204" y="120" width="44" height="7" rx="3.500" />
+        </g>
+        <circle class="f1" cx="206" cy="228" r="13" /><path class="s-surface" d={cross(206, 228, 0.800)} fill="none" stroke-width="2.600" stroke-linecap="round" />
+        <circle class="f-tint s-line" cx="240" cy="228" r="12" stroke-width="2" /><path class="s-muted" d="M234 228h12" fill="none" stroke-width="2.600" stroke-linecap="round" />
+        <circle class="f3" cx="274" cy="228" r="13" /><path class="s-surface" d={tick(273, 228, 1)} fill="none" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="s-line" d="M176 254H304" fill="none" stroke-width="1.500" />
+        {[0, 1, 2, 3].map((k) => <circle class={k === 0 ? 'f2' : 'f-muted soft'} cx={198 + k * 28} cy="270" r="6" />)}
+      </Ph>
+    </g>
+  )}
+
+  {id === 'p-write' && (
+    <g>
+      <Ph x={40} y={24} w={150} h={272} a="fade" d={0}>
+        <rect class="f-ink" x="64" y="56" width="50" height="7" rx="3.500" />
+        <rect class="f-surface s-ink" x="62" y="84" width="106" height="92" rx="10" stroke-width="2" />
+        {[0, 1, 2].map((k) => <rect class="f-ink" x="74" y={100 + k * 16} width={[80, 70, 42][k]} height="6" rx="3" data-a="wipe" data-d={300 + k * 350} />)}
+        <g data-a="pop" data-d="1500"><circle class="f2" cx="150" cy="208" r="16" /><path class="s-surface" d="M143 208h14M151 201l7 7-7 7" fill="none" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" /></g>
+        <path class="s-line" d="M52 244H178" fill="none" stroke-width="1.500" />
+        {[0, 1, 2, 3].map((k) => <circle class={k === 1 ? 'f2' : 'f-muted soft'} cx={76 + k * 26} cy="262" r="6" />)}
+      </Ph>
+      <path class="s2" d="M196 208C230 208 226 110 262 110" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8" data-a="fade" data-d="1700" />
+      {[0, 1, 2].map((j) => (
+        <g>
+          <g data-a={j === 0 ? 'move' : 'fade'} data-dx="-90" data-dy="80" data-d={j === 0 ? 1800 : 100 + j * 150}>
+            <rect class="f-surface s-ink" x="262" y={74 + j * 76} width="140" height="60" rx="12" stroke-width="2.500" />
+            <rect class="f-muted soft" x="278" y={92 + j * 76} width="92" height="7" rx="3.500" />
+            <rect class="f-muted soft" x="278" y={106 + j * 76} width="62" height="7" rx="3.500" />
+          </g>
+          <g data-a="pop" data-d={[3000, 700, 900][j]}>
+            <circle class={j === 2 ? 'f1' : 'f3'} cx="428" cy={104 + j * 76} r="14" />
+            <path class="s-surface" d={j === 2 ? cross(428, 104 + j * 76, 0.900) : tick(427, 104 + j * 76, 1.050)} fill="none" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </g>
+      ))}
+    </g>
+  )}
+
+  {id === 'p-report' && (
+    <g>
+      <rect class="f-surface s-ink" x="28" y="22" width="424" height="276" rx="14" stroke-width="2.500" data-a="fade" />
+      {[0, 1].map((k) => (
+        <g data-a="fade" data-d={200 + k * 150}>
+          <rect class="f-tint" x={46 + k * 198} y="40" width="190" height="74" rx="10" />
+          <rect class="f-ink" x={60 + k * 198} y="54" width="56" height="7" rx="3.500" />
+          <rect class="f-muted soft" x={60 + k * 198} y="70" width="120" height="6" rx="3" />
+        </g>
+      ))}
+      <rect class="f3" x="60" y="90" width="150" height="12" rx="6" data-a="wipe" data-d="700" />
+      <g data-a="wipe" data-d="900"><rect class="f3" x="258" y="90" width="78" height="12" rx="6" /><rect class="f1" x="340" y="90" width="82" height="12" rx="6" /></g>
+      {[2, 4, 5].map((c, g) => <circle class={`f${c}`} cx={212 + g * 78} cy="134" r="6" data-a="pop" data-d={1000 + g * 100} />)}
+      {bars.map((row, r) => (
+        <g>
+          <g data-a="fade" data-d={1100 + r * 150}>
+            <rect class="f-muted soft" x="46" y={156 + r * 44} width="112" height="6" rx="3" />
+            <rect class="f-muted soft" x="46" y={168 + r * 44} width="76" height="6" rx="3" />
+          </g>
+          {row.map((b, g) => (
+            <g data-a="wipe" data-d={1300 + r * 150 + g * 80}>
+              <rect class="f-tint" x={176 + g * 78} y={156 + r * 44} width="68" height="16" rx="8" />
+              <rect class="f3" x={176 + g * 78} y={156 + r * 44} width={f(68 * b.a)} height="16" rx="8" />
+              <rect class="f1" x={f(176 + g * 78 + 68 * b.a + 2)} y={156 + r * 44} width={f(Math.max(4, 68 * b.d - 2))} height="16" rx="8" />
+            </g>
+          ))}
+        </g>
+      ))}
+    </g>
+  )}
+
+  {id === 'm-plenary' && (
+    <g>
+      <circle class="s-line" cx="240" cy="160" r="122" fill="none" stroke-width="2.500" stroke-dasharray="4 7" stroke-linecap="round" data-a="fade" />
+      {plenary.map((p, k) => speakers.includes(k)
+        ? <g><circle class="s1 ring" cx={p.x} cy={p.y} r="11" fill="none" stroke-width="2.500" /><circle class="f1" cx={p.x} cy={p.y} r="10" data-a="pop" data-d={900 + speakers.indexOf(k) * 250} /></g>
+        : <circle class="f-muted soft" cx={p.x} cy={p.y} r="9" data-a="pop" data-d={k * 40} />)}
+      {[[190, 122], [262, 132], [224, 186]].map(([x, y], i) => (
+        <Ph x={x} y={y} w={28} h={50} a="pop" d={1300 + i * 180}>
+          <circle class="f1 rec" cx={x + 14} cy={y + 23} r="4.500" />
+        </Ph>
+      ))}
+    </g>
+  )}
+
+  {id === 'm-split' && (
+    <g>
+      {mTables.map(([cx, cy, c], t) => (
+        <g>
+          <circle class={`f-surface s${c}`} cx={cx} cy={cy} r="24" stroke-width="3" data-a="pop" data-d={1500 + t * 120} />
+          <g data-a="fade" data-d={1800 + t * 120}>
+            <rect class="f-ink" x={cx - 7} y={cy - 12} width="14" height="24" rx="3.500" />
+            <circle class="f1 rec" cx={cx} cy={cy - 3} r="3" />
+          </g>
+        </g>
+      ))}
+      {seated.map((p, k) => <circle class={`f${p.c}`} cx={p.x} cy={p.y} r="8.500" data-a="move" data-dx={f(p.from.x - p.x)} data-dy={f(p.from.y - p.y)} data-d={200 + (k % 6) * 60} />)}
+    </g>
+  )}
+
+  {id === 'm-return' && (
+    <g>
+      <circle class="s-line" cx="150" cy="160" r="104" fill="none" stroke-width="2.500" stroke-dasharray="4 7" stroke-linecap="round" data-a="fade" />
+      {ring(150, 160, 104, 18, 0.170).map((p, k) => <circle class={`f${[1, 2, 4, 5][Math.floor(k / 4.500)]}`} cx={p.x} cy={p.y} r="8.500" data-a="pop" data-d={k * 45} />)}
+      <g data-a="pop" data-d="900">
+        <rect class="f-surface s-ink" x="112" y="104" width="76" height="112" rx="10" stroke-width="2.500" />
+        <rect class="f-ink" x="124" y="118" width="34" height="7" rx="3.500" />
+        {[0, 1, 2].map((k) => (<><rect class="f-muted soft" x="124" y={138 + k * 22} width="34" height="6" rx="3" /><circle class="f3" cx="172" cy={141 + k * 22} r="7" /></>))}
+      </g>
+      <path class="s2" d="M188 160C240 160 250 160 296 160" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8" data-a="fade" data-d="1400" />
+      {Array.from({ length: 25 }, (_, i) => {
+        const v = rand();
+        return <circle class={v < 0.620 ? 'f3' : v < 0.880 ? 'f1' : 'f-muted'} cx={310 + (i % 5) * 32} cy={96 + Math.floor(i / 5) * 32} r="10" data-a="pop" data-d={1600 + Math.round(rand() * 1300)} />;
+      })}
+    </g>
+  )}
+</svg>

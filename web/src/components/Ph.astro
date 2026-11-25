@@ -1,0 +1,11 @@
+---
+// A phone, drawn inside one of the Flow scenes. Children are drawn on its screen.
+interface Props { x: number; y: number; w?: number; h?: number; a?: string; d?: number }
+const { x, y, w = 44, h = 78, a, d } = Astro.props;
+const r = Math.max(4, Math.round(w * 0.16));
+---
+<g data-a={a} data-d={d}>
+  <rect class="f-ink" x={x} y={y} width={w} height={h} rx={r} />
+  <rect class="f-surface" x={x + w * 0.07} y={y + h * 0.07} width={w * 0.86} height={h * 0.86} rx={r * 0.6} />
+  <slot />
+</g>

@@ -1,0 +1,178 @@
+---
+// One template for the four product pages. Texts: src/i18n/landing/<lang>.ts.
+// Links and the hero drawing: src/data/landing.ts.
+import Scene from './Scene.astro';
+import Flow from './Flow.astro';
+import { site, type Lang } from '../data/site';
+import { landing, type LandingKey } from '../data/landing';
+import { t, tl, href } from '../i18n';
+
+interface Props { lang: Lang; page: LandingKey }
+const { lang, page } = Astro.props;
+const s = t[lang];
+const L = tl[lang];
+const p = L.pages[page] as (typeof L.pages)['citizens'] & Partial<(typeof L.pages)['stack']>;
+const d = landing[page];
+const url = site.url + href(lang, page);
+const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+
+const graph: object[] = [
+  {
+    '@type': 'FAQPage',
+    mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+if (d.software) {
+  graph.push({
+    '@type': 'SoftwareApplication',
+    name: d.software.name,
+    description: p.metaDescription,
+    url,
+    applicationCategory: d.software.category,
+    operatingSystem: 'Linux, Docker',
+    license: site.links.licence,
+    codeRepository: d.source,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  });
+}
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<section class={`hero lp-hero ${d.scene === null ? 'lp-hero-plain' : ''}`}>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">{p.eyebrow}</p>
+      <h1>{p.h1}</h1>
+      <p class="lede">{p.lede}</p>
+      <p class="button-row">
+        {d.app && <a class="button button-primary" href={d.app} rel="noopener">{page === 'polis' ? s.home.tools[1].cta : s.home.tools[0].cta}</a>}
+        <a class={d.app ? 'button' : 'button button-primary'} href={d.docsHome} rel="noopener">{L.ui.viewDocs}</a>
+        <a class="button" href={d.source} rel="noopener">{s.ui.sourceOnGithub}</a>
+        <a class="button" href={href(lang, 'contact')}>{s.home.ctaButton}</a>
+      </p>
+    </div>
+    {d.scene !== null && <div class="lp-visual route-scene"><Scene n={d.scene} alt="" /></div>}
+  </div>
+  <div class="bundle" aria-hidden="true"></div>
+</section>
+
+{p.note && (
+  <div class="wrap">
+    <p class="note"><span class="note-label">{L.ui.statusLabel}</span><span set:html={p.note} /></p>
+  </div>
+)}
+
+{p.arch && (
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">{p.archTitle}</h2>
+      <div class="arch">
+        <div class="arch-col">
+          <div class="arch-node c4">{p.arch.phones}</div>
+          <div class="arch-node c5">{p.arch.voters}</div>
+        </div>
+        <span class="arch-arrow" aria-hidden="true"></span>
+        <div class="arch-node arch-proxy">{p.arch.proxy}<small>{p.arch.proxyNote}</small></div>
+        <span class="arch-arrow" aria-hidden="true"></span>
+        <div class="arch-col arch-apps">
+          <div class="arch-node c1"><strong>{p.arch.citizens}</strong><small>{p.arch.citizensNote}</small></div>
+          <p class="arch-bridge"><span aria-hidden="true">↓</span> {p.arch.bridge}</p>
+          <div class="arch-node c2"><strong>{p.arch.polis}</strong><small>{p.arch.polisNote}: server, math, postgres, file-server</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">{p.featuresTitle}</h2>
+    <ul class="features">
+      {p.features.map((f, i) => (
+        <li class={`c${(i % 5) + 1}`}><h3>{f.title}</h3><p>{f.text}</p></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+{p.steps && (
+  <section class={d.flow ? 'section' : 'section section-tint'}>
+    <div class="wrap">
+      <h2 class="section-title">{p.stepsTitle}</h2>
+      {d.flow ? (
+        <ol class="route" data-route>
+          {p.steps.map((st, i) => (
+            <li class={`route-step c${(i % 5) + 1}`} data-step>
+              <span class="station" aria-hidden="true">{i + 1}</span>
+              <div class="route-text"><h3>{st.title}</h3><p>{st.text}</p></div>
+              <div class="route-scene">
+                {d.flow![i].startsWith('scene-')
+                  ? <Scene n={Number(d.flow![i].slice(6)) as 0 | 1 | 2 | 3 | 4} alt="" />
+                  : <Flow id={d.flow![i]} />}
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <ol class="do-list lp-steps">
+          {p.steps.map((st, i) => <li class={`c${(i % 5) + 1}`}><h3>{st.title}</h3><p>{st.text}</p></li>)}
+        </ol>
+      )}
+    </div>
+  </section>
+)}
+
+{p.sections.map((sec) => (
+  <section class="section lp-prose">
+    <div class="wrap lp-split">
+      <h2 class="section-title">{sec.title}</h2>
+      <div>{sec.paragraphs.map((par) => <p set:html={par} />)}</div>
+    </div>
+  </section>
+))}
+
+<section class="section section-tint">
+  <div class="wrap">
+    <h2 class="section-title">{L.ui.docsTitle}</h2>
+    <p class="section-lede">{L.ui.docsLead}</p>
+    <ul class="doc-links">
+      {p.docs.map((doc, i) => (
+        <li><a href={d.docs[i]} rel="noopener"><strong>{doc.label}</strong><span>{doc.text}</span></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap lp-split">
+    <h2 class="section-title">{L.ui.faqTitle}</h2>
+    <div class="faq">
+      {p.faq.map((f) => (
+        <details><summary>{f.q}</summary><p>{f.a}</p></details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap">
+    <h2 class="section-title">{L.ui.relatedTitle}</h2>
+    <ul class="related">
+      {d.related.map((k, i) => (
+        <li class={`c${i + 1}`}><a href={href(lang, k)}><span class="tag">{L.pages[k].eyebrow}</span><strong>{L.pages[k].h1}</strong></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta">
+      <h2>{p.ctaTitle}</h2>
+      <p>{p.ctaText}</p>
+      <p><a class="button button-primary" href={href(lang, 'contact')}>{s.home.ctaButton}</a></p>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" is:inline set:html={jsonLd}></script>
