@@ -4,11 +4,11 @@ const fr: typeof en = {
   slugs: {
     citizens: 'logiciel-assemblee-citoyenne',
     nextcloud: 'application-nextcloud-assemblee-citoyenne',
-    stack: 'assemblee-citoyenne-auto-hebergement',
+    stack: 'installer',
     polis: 'polis',
     movements: 'assemblees-pour-mouvements',
   },
-  nav: { citizens: 'Citizens', polis: 'Polis', stack: 'Auto-hébergement', nextcloud: 'Application Nextcloud', docs: 'Documentation', scope: 'Ce que nous faisons', movements: 'Pour les mouvements' },
+  nav: { citizens: 'Citizens', polis: 'Polis', stack: 'Installer', nextcloud: 'Application Nextcloud', docs: 'Documentation', scope: 'Ce que nous faisons', movements: 'Pour les mouvements' },
   ui: {
     viewDocs: 'Lire la documentation',
     faqTitle: 'Questions et réponses',
@@ -126,7 +126,7 @@ const fr: typeof en = {
       metaDescription:
         "Citizens et Polis sur votre serveur avec Docker Compose : des outils de délibération open source, de la salle d'assemblée au vote public, derrière votre reverse proxy.",
       eyebrow: 'Auto-hébergement',
-      h1: "Installer Citizens ou Polis",
+      h1: "Installer Democracy Routes",
       lede: "Citizens et Polis se lancent chacun avec Docker Compose sur un serveur que vous maîtrisez, derrière votre propre reverse proxy. Ce sont deux programmes distincts, reliés par une passerelle à sens unique : vous pouvez donc utiliser l'un, l'autre ou les deux.",
       note: "Il ne s'agit pas d'un installateur unique tout-en-un. Citizens et Polis ont chacun leurs fichiers Compose et s'installent séparément ; la passerelle entre les deux est un réglage, pas un troisième service.",
       archTitle: "Comment les éléments s'articulent",

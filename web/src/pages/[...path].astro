@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.astro';
 import Landing from '../components/Landing.astro';
+import Install from '../components/Install.astro';
+import { ti } from '../i18n/install';
 import { site, team, type Lang } from '../data/site';
 import { t, tl, href, allRoutes, isLanding, type PageKey } from '../i18n';
 import { firstAssemblyUrl } from '../data/landing';
@@ -23,9 +25,11 @@ if (page === 'scope' || page === 'team') {
   return Astro.redirect(href(lang, 'about') + '#' + page, 301);
 }
 const head = page === 'home' || isLanding(page) ? null : s[page];
+const install = page === 'stack' ? ti[lang] : null;
 ---
-<Base lang={lang} page={page} title={lp?.metaTitle ?? head?.title} description={lp?.metaDescription ?? head?.subtitle}>
-  {isLanding(page) && <Landing lang={lang} page={page} />}
+<Base lang={lang} page={page} title={install?.metaTitle ?? lp?.metaTitle ?? head?.title} description={install?.metaDescription ?? lp?.metaDescription ?? head?.subtitle}>
+  {page === 'stack' && <Install lang={lang} />}
+  {isLanding(page) && page !== 'stack' && <Landing lang={lang} page={page} />}
 
   {page === 'home' && (
     <>

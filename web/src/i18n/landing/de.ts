@@ -4,11 +4,11 @@ const de: typeof en = {
   slugs: {
     citizens: 'buergerrat-software',
     nextcloud: 'nextcloud-buergerrat-app',
-    stack: 'buergerrat-software-selbst-hosten',
+    stack: 'installieren',
     polis: 'polis',
     movements: 'versammlungen-fuer-bewegungen',
   },
-  nav: { citizens: 'Citizens', polis: 'Polis', stack: 'Self-Hosting', nextcloud: 'Nextcloud-App', docs: 'Doku', scope: 'Was wir tun', movements: 'Für Bewegungen' },
+  nav: { citizens: 'Citizens', polis: 'Polis', stack: 'Installation', nextcloud: 'Nextcloud-App', docs: 'Doku', scope: 'Was wir tun', movements: 'Für Bewegungen' },
   ui: {
     viewDocs: 'Dokumentation lesen',
     faqTitle: 'Fragen und Antworten',
@@ -126,7 +126,7 @@ const de: typeof en = {
       metaDescription:
         'Citizens und Polis mit Docker Compose auf dem eigenen Server: ein Open-Source-Stack für Deliberation, vom Bürgerrat bis zur öffentlichen Abstimmung, hinter Ihrem Reverse-Proxy.',
       eyebrow: 'Self-Hosting',
-      h1: "Citizens oder Polis installieren",
+      h1: "Democracy Routes installieren",
       lede: 'Citizens und Polis laufen jeweils mit Docker Compose auf einem Server, den Sie kontrollieren, hinter Ihrem eigenen Reverse-Proxy. Es sind zwei getrennte Programme, verbunden durch eine Brücke in nur eine Richtung. Sie können also das eine, das andere oder beide betreiben.',
       note: 'Es gibt kein gemeinsames Installationspaket. Citizens und Polis haben eigene Compose-Dateien und werden getrennt installiert; die Brücke zwischen ihnen ist eine Einstellung, kein dritter Dienst.',
       archTitle: 'Wie die Teile zusammenspielen',

@@ -2,6 +2,7 @@
    Without this file every page is complete and static. */
 (function () {
   var d = document;
+  d.documentElement.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Language menu: close on Escape or on a click outside.
@@ -40,6 +41,37 @@
     window.addEventListener('resize', update);
     update();
   }
+
+  var copyStatus = d.querySelector('[data-copy-status]');
+  function copied(button, ok) {
+    button.textContent = ok ? button.dataset.copiedLabel : button.dataset.failedLabel;
+    if (copyStatus) copyStatus.textContent = ok ? button.dataset.copiedLabel : button.dataset.failedLabel;
+    window.setTimeout(function () { button.textContent = button.dataset.copyLabel; }, 1800);
+  }
+  function fallbackCopy(text) {
+    var area = d.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    d.body.appendChild(area);
+    area.select();
+    var ok = d.execCommand('copy');
+    area.remove();
+    return ok;
+  }
+  [].forEach.call(d.querySelectorAll('[data-copy-source]'), function (button) {
+    button.addEventListener('click', function () {
+      var source = d.getElementById(button.dataset.copySource);
+      if (!source) return;
+      var text = source.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { copied(button, true); }, function () { copied(button, fallbackCopy(text)); });
+      } else {
+        copied(button, fallbackCopy(text));
+      }
+    });
+  });
 
   // Scenes: each drawing assembles itself when it scrolls into view.
   var scenes = [].slice.call(d.querySelectorAll('[data-scene]'));

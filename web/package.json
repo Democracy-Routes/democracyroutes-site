@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "npm run sync:install",
+    "prebuild": "npm run sync:install",
+    "sync:install": "node scripts/sync-install.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"

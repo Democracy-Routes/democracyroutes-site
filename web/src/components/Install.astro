@@ -1,0 +1,134 @@
+---
+import composeYaml from '../../../deploy/standalone/compose.yml?raw';
+import manifest from '../../../deploy/standalone/version.json';
+import { site, type Lang } from '../data/site';
+import { docsUrl } from '../data/landing';
+import { href as pageHref } from '../i18n';
+import { ti } from '../i18n/install';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = ti[lang];
+const lines = composeYaml.replace(/\n$/, '').split('\n');
+const preview = lines.slice(0, 28);
+const archive = `democracyroutes-standalone-${manifest.bundle_version}.zip`;
+const showDistribution = import.meta.env.DEV || manifest.public_distribution_ready;
+const nextcloudDocs = `${docsUrl}/getting-started/install-nextcloud/`;
+const requirementsDocs = `${docsUrl}/getting-started/requirements/`;
+const backupDocs = `${docsUrl}/admin/backups/`;
+const calUrl = 'https://cal.com/aleoppo/30min';
+---
+<section class="install-hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">{s.eyebrow}</p>
+      <h1>{s.h1}</h1>
+      <p class="lede">{s.lede}</p>
+      <p class="button-row">
+        <a class="button button-primary" href="#docker-compose">{s.composeTitle}</a>
+        <a class="button" href="#nextcloud">Nextcloud</a>
+      </p>
+    </div>
+    <div class="install-visual">
+      <svg class="install-architecture" viewBox="0 0 800 360" role="img" aria-labelledby="install-arch-title">
+        <title id="install-arch-title">{s.arch.citizens} + {s.arch.polis} · {s.arch.proxy}</title>
+        <defs><marker id="install-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" /></marker></defs>
+        <path class="install-link" d="M170 105H265Q290 105 300 135" />
+        <path class="install-link" d="M170 255H265Q290 255 300 225" />
+        <path class="install-link" d="M450 155H525Q550 155 575 115" />
+        <path class="install-link" d="M450 205H525Q550 205 575 245" />
+        <path class="install-link install-flow" d="M680 150V215" />
+        <g class="install-node install-node-a"><rect x="20" y="70" width="150" height="70" rx="18" /><text x="95" y="112">{s.arch.phones}</text></g>
+        <g class="install-node install-node-b"><rect x="20" y="220" width="150" height="70" rx="18" /><text x="95" y="262">{s.arch.voters}</text></g>
+        <g class="install-node install-node-proxy"><rect x="300" y="130" width="150" height="100" rx="18" /><text x="375" y="187">{s.arch.proxy}</text></g>
+        <g class="install-node install-node-c"><rect x="575" y="60" width="200" height="90" rx="18" /><text x="675" y="112">{s.arch.citizens}</text></g>
+        <g class="install-node install-node-d"><rect x="575" y="215" width="200" height="90" rx="18" /><text x="675" y="267">{s.arch.polis}</text></g>
+      </svg>
+      <div class="install-legend"><span>{s.arch.citizensNote}</span><span>{s.arch.bridge}</span><span>{s.arch.polisNote}</span></div>
+    </div>
+  </div>
+  <div class="bundle" aria-hidden="true"></div>
+</section>
+
+<div class="wrap">
+  <p class="note install-note"><span class="note-label">{s.previewLabel}</span><span>{s.previewNote}</span></p>
+  {!showDistribution && <p class="install-production-note">{s.productionNote}</p>}
+</div>
+
+<section class="section install-section" id="docker-compose">
+  <div class="wrap">
+    <div class="install-heading">
+      <div><h2 class="section-title">{s.composeTitle}</h2><p class="section-lede">{s.composeLede}</p></div>
+      <p class="install-version"><span>{s.version}</span><strong>{manifest.bundle_version}</strong></p>
+    </div>
+
+    <div class="install-terminal">
+      <div class="install-terminal-bar"><span aria-hidden="true">compose.yml</span><button class="copy-button" type="button" aria-label={`${s.copy}: compose.yml`} data-copy-source="compose-source" data-copy-label={s.copy} data-copied-label={s.copied} data-failed-label={s.copyFailed}>{s.copy}</button></div>
+      <pre id="compose-source" hidden>{composeYaml}</pre>
+      <div class="yaml-preview" aria-label="compose.yml">
+        {preview.map((line, i) => {
+          const match = line.match(/^(\s*(?:-\s+)?)([A-Za-z_][\w-]*)(:)(.*)$/);
+          return <div class="yaml-line"><span class="yaml-number" aria-hidden="true">{i + 1}</span><code>{line.trimStart().startsWith('#') ? <span class="yaml-comment">{line}</span> : match ? <>{match[1]}<span class="yaml-key">{match[2]}</span><span class="yaml-punctuation">{match[3]}</span><span>{match[4]}</span></> : line}</code></div>;
+        })}
+      </div>
+      <details class="yaml-details">
+        <summary>{s.expand}</summary>
+        <div class="yaml-preview yaml-full">
+          {lines.map((line, i) => {
+            const match = line.match(/^(\s*(?:-\s+)?)([A-Za-z_][\w-]*)(:)(.*)$/);
+            return <div class="yaml-line"><span class="yaml-number" aria-hidden="true">{i + 1}</span><code>{line.trimStart().startsWith('#') ? <span class="yaml-comment">{line}</span> : match ? <>{match[1]}<span class="yaml-key">{match[2]}</span><span class="yaml-punctuation">{match[3]}</span><span>{match[4]}</span></> : line}</code></div>;
+          })}
+        </div>
+      </details>
+      <p class="install-copy-note">{s.collapse}</p>
+    </div>
+    <p class="copy-status" data-copy-status aria-live="polite"></p>
+
+    {showDistribution && <>
+      <div class="install-downloads" aria-label={s.downloads}>
+        <a href="/install/compose.yml" download>{s.downloadCompose}</a>
+        <a href="/install/.env.example" download=".env.example">{s.downloadEnv}</a>
+        <a href={`/install/${archive}`} download>{s.downloadBundle}</a>
+        <a href={`/install/${archive}.sha256`} download>{s.downloadChecksum}</a>
+      </div>
+      <div class="install-commands">
+        <h3>{s.commandsTitle}</h3>
+        {s.commands.map((command, i) => <div class="install-command"><div><span>{command.label}</span><pre id={`compose-command-${i}`}><code>{command.code}</code></pre></div><button class="copy-button" type="button" aria-label={`${s.copy}: ${command.label}`} data-copy-source={`compose-command-${i}`} data-copy-label={s.copy} data-copied-label={s.copied} data-failed-label={s.copyFailed}>{s.copy}</button></div>)}
+      </div>
+      <p><a href={`/install/README.md`} download>{s.docs}</a></p>
+    </>}
+
+    <details class="install-requirements">
+      <summary>{s.requirementsTitle}</summary>
+      <ul>{s.requirements.map((item) => <li>{item}</li>)}</ul>
+    </details>
+  </div>
+</section>
+
+<section class="section section-tint install-nextcloud" id="nextcloud">
+  <div class="wrap">
+    <div class="nextcloud-heading">
+      <svg class="nextcloud-logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="32" r="10" /><circle cx="46" cy="32" r="10" /><circle cx="32" cy="32" r="13" /><path d="M7 32h50" /></svg>
+      <div><h2 class="section-title">{s.nextcloudTitle}</h2><p class="section-lede">{s.nextcloudLede}</p></div>
+    </div>
+    <p class="nextcloud-status"><strong>{s.appStore}</strong> {s.documentationVerified}</p>
+    <p>{s.nextcloudNote}</p>
+    <div class="nextcloud-steps">
+      {s.steps.map((step, i) => <section class="nextcloud-step"><h3><span aria-hidden="true">{i + 1}</span>{step.title}</h3><div class="install-command"><pre id={`nextcloud-command-${i}`}><code>{step.code}</code></pre><button class="copy-button" type="button" aria-label={`${s.copy}: ${step.title}`} data-copy-source={`nextcloud-command-${i}`} data-copy-label={s.copy} data-copied-label={s.copied} data-failed-label={s.copyFailed}>{s.copy}</button></div></section>)}
+    </div>
+    <p class="button-row"><a class="button" href={nextcloudDocs} rel="noopener">{s.nextcloudDocs}</a><a class="button" href={pageHref(lang, 'nextcloud')}>{s.nextcloudPage}</a></p>
+  </div>
+</section>
+
+<section class="section install-resources">
+  <div class="wrap lp-split">
+    <h2 class="section-title">{s.resources}</h2>
+    <ul class="install-resource-links">
+      <li><a href={requirementsDocs} rel="noopener">{s.systemRequirements}</a></li>
+      <li><a href={docsUrl} rel="noopener">Documentation</a></li>
+      <li><a href={backupDocs} rel="noopener">{s.updatesBackups}</a></li>
+      <li><a href={site.links.github} rel="noopener">{s.github}</a></li>
+      <li><a class="button button-primary" href={calUrl} rel="noopener">{s.bookDemo}</a></li>
+    </ul>
+  </div>
+</section>

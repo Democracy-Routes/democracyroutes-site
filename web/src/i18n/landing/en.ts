@@ -6,11 +6,11 @@ export default {
   slugs: {
     citizens: 'citizens-assembly-software',
     nextcloud: 'nextcloud-citizens-assembly-app',
-    stack: 'self-hosted-citizen-assembly-stack',
+    stack: 'install',
     polis: 'polis',
     movements: 'assemblies-for-movements',
   },
-  nav: { citizens: 'Citizens', polis: 'Polis', stack: 'Self-hosting', nextcloud: 'Nextcloud app', docs: 'Docs', scope: 'Scope', movements: 'For movements' },
+  nav: { citizens: 'Citizens', polis: 'Polis', stack: 'Install', nextcloud: 'Nextcloud app', docs: 'Docs', scope: 'Scope', movements: 'For movements' },
   ui: {
     viewDocs: 'Read the docs',
     faqTitle: 'Questions and answers',
@@ -128,7 +128,7 @@ export default {
       metaDescription:
         'Run Citizens and Polis on your own server with Docker Compose: an open-source deliberation stack from the assembly room to the public vote, behind your own reverse proxy.',
       eyebrow: 'Self-hosting',
-      h1: "Install Citizens or Polis",
+      h1: "Install Democracy Routes",
       lede: 'Citizens and Polis each run from Docker Compose on a server you control, behind your own reverse proxy. They are two separate programs joined by a one-way bridge, so you can run one, the other, or both.',
       note: 'This is not a single bundled installer. Citizens and Polis have their own Compose files and are installed separately; the bridge between them is a setting, not a third service.',
       archTitle: 'How the pieces fit',
