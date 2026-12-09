@@ -46,7 +46,7 @@ export default {
   },
   about: {
     title: 'About',
-    subtitle: "Alessandro Oppo started Democracy Routes in 2023 to help groups follow what happens to an idea after someone raises it at a meeting.",
+    subtitle: "Democracy Routes is an open-source project developing tools for citizens' assemblies and deliberative democracy. Our goal is to make collective discussions easier to organize, understand and transform into meaningful outcomes.",
     visionTitle: 'The broader vision',
     vision: "People can already check the words behind a finding and put a proposal to a wider vote. Our longer-term aim is for participants to be able to follow the decision over the months that come after.",
   },
@@ -70,7 +70,7 @@ export default {
     subtitle: 'Planning an assembly, a consultation or a pilot? Write to us.',
     emailText: "How many people are coming, what language will you use, and when is the meeting?",
     sourceTitle: 'Open source',
-    sourceText: 'Issues and pull requests are welcome on both tools.',
+    sourceText: 'Contributions, feedback and pull requests are welcome.',
   },
   privacy: {
     title: 'Privacy',

@@ -46,7 +46,7 @@ const de: typeof en = {
   },
   about: {
     title: 'Über uns',
-    subtitle: "Alessandro Oppo gründete Democracy Routes 2023. Das Projekt hilft Gruppen zu verfolgen, was aus einem Vorschlag nach einer Versammlung wird.",
+    subtitle: "Democracy Routes ist ein Open-Source-Projekt, das Werkzeuge für Bürgerversammlungen und deliberative Demokratie entwickelt. Unser Ziel ist es, kollektive Diskussionen einfacher zu organisieren, verständlich zu machen und in bedeutungsvolle Ergebnisse umzuwandeln.",
     visionTitle: 'Die größere Vision',
     vision: "Schon heute können Teilnehmende Aussagen im Transkript nachlesen und weitere Menschen über einen Vorschlag abstimmen lassen. Langfristig möchten wir Entscheidungen auch in den Monaten nach der Versammlung nachvollziehbar machen.",
   },
@@ -70,7 +70,7 @@ const de: typeof en = {
     subtitle: 'Sie planen einen Bürgerrat, eine Konsultation oder ein Pilotprojekt? Schreiben Sie uns.',
     emailText: "Wie viele Menschen kommen, in welcher Sprache findet das Treffen statt und wann ist es geplant?",
     sourceTitle: 'Open Source',
-    sourceText: 'Issues und Pull Requests sind bei beiden Werkzeugen willkommen.',
+    sourceText: 'Beiträge, Feedback und Pull Requests sind willkommen.',
   },
   privacy: {
     title: 'Datenschutz',
