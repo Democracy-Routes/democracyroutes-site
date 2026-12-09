@@ -26,10 +26,9 @@ export const langNames: Record<Lang, string> = {
   es: 'Español',
 };
 
-// `role` and `bio` take one text per language; a language left out falls back to English.
+// `bio` takes one text per language; a language left out falls back to English.
 export type Member = {
   name: string;
-  role: Partial<Record<Lang, string>>;
   bio: Partial<Record<Lang, string>>;
   links?: { label: string; url: string }[];
   // Square portrait in public/img/team/, 400 px. Without one the card shows the initial.
@@ -39,7 +38,6 @@ export const team: Member[] = [
   {
     name: 'Alessandro Oppo',
     photo: '/img/team/alessandro-oppo.jpg',
-    role: { en: 'Founder', it: 'Fondatore', fr: 'Fondateur', de: 'Gründer', es: 'Fundador' },
     bio: {
       en: 'Started Democracy Routes in 2023. A former system administrator who went on to study history at the University of Milan, with a thesis on blockchains. Co-founder of the Democracy Innovators podcast.',
       it: "Ha avviato Democracy Routes nel 2023. Ex amministratore di sistema, ha poi studiato storia all'Università degli Studi di Milano, con una tesi sulle blockchain. Cofondatore del podcast Democracy Innovators.",
@@ -56,13 +54,6 @@ export const team: Member[] = [
   {
     name: 'Simone Vagnoni',
     photo: '/img/team/simone-vagnoni.jpg',
-    role: {
-      en: 'Researcher, AI and democratic deliberation',
-      it: 'Ricercatore, IA e deliberazione democratica',
-      fr: 'Chercheur, IA et délibération démocratique',
-      de: 'Forscher, KI und demokratische Deliberation',
-      es: 'Investigador, IA y deliberación democrática',
-    },
     bio: {
       en: 'PhD candidate in Law, Science and Technology at the University of Bologna and in Artificial Intelligence at the Universidad Politécnica de Madrid. His research covers eParticipation and data-driven legislation, including the Deliberation Knowledge Graph, which connects institutional and civic debate.',
       it: "Dottorando in Law, Science and Technology all'Università di Bologna e in Intelligenza Artificiale alla Universidad Politécnica de Madrid. La sua ricerca riguarda l'eParticipation e la legislazione basata sui dati, e comprende il Deliberation Knowledge Graph, che collega il dibattito istituzionale e quello civico.",

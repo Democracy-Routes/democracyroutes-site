@@ -107,7 +107,6 @@ const install = page === 'stack' ? ti[lang] : null;
                 <li class={`card member c${(i % 5) + 1}`}>
                   {m.photo ? <img class="avatar" src={m.photo} alt={m.name} width="96" height="96" loading="lazy" /> : <span class="avatar" aria-hidden="true">{m.name.slice(0, 1).toUpperCase()}</span>}
                   <h3>{m.name}</h3>
-                  <p class="role">{m.role[lang] ?? m.role.en}</p>
                   <p>{m.bio[lang] ?? m.bio.en}</p>
                   {m.links && <p class="member-links">{m.links.map((l) => <a href={l.url} rel="noopener">{l.label}</a>)}</p>}
                 </li>
@@ -122,22 +121,24 @@ const install = page === 'stack' ? ti[lang] : null;
             <h2>{s.about.visionTitle}</h2>
             <p>{s.about.vision}</p>
           </section>
+          <section class="about-contact" id="contact">
+            <h2>{s.contact.eyebrow}</h2>
+            <p class="section-lede">{s.contact.subtitle}</p>
+            <div class="contact-grid">
+              <section class="card c1">
+                <h3>{s.ui.nav.contact}</h3>
+                <p class="big"><a href={site.contactUrl}>{site.contactLabel}</a></p>
+                <p>{s.contact.emailText}</p>
+              </section>
+              <section class="card c2">
+                <h3>{s.contact.sourceTitle}</h3>
+                <p class="big"><a href={L.github} rel="noopener">github.com/Democracy-Routes</a></p>
+                <p>{s.contact.sourceText}</p>
+              </section>
+            </div>
+            <p class="button-row"><a class="button button-primary" href="https://cal.com/aleoppo/30min" rel="noopener">Book a demo</a></p>
+          </section>
         </>
-      )}
-
-      {page === 'contact' && (
-        <div class="contact-grid">
-          <section class="card c1">
-            <h2>{s.ui.nav.contact}</h2>
-            <p class="big"><a href={site.contactUrl}>{site.contactLabel}</a></p>
-            <p>{s.contact.emailText}</p>
-          </section>
-          <section class="card c2">
-            <h2>{s.contact.sourceTitle}</h2>
-            <p class="big"><a href={L.github} rel="noopener">github.com/Democracy-Routes</a></p>
-            <p>{s.contact.sourceText}</p>
-          </section>
-        </div>
       )}
     </article>
   )}

@@ -17,7 +17,7 @@ export const tl: Record<Lang, typeof len> = { en: len, it: lit, fr: lfr, de: lde
 
 export type BasePage = 'home' | 'about' | 'scope' | 'team' | 'contact' | 'privacy';
 export type PageKey = BasePage | LandingKey;
-export const pageKeys: PageKey[] = ['home', ...landingKeys, 'about', 'scope', 'team', 'contact', 'privacy'];
+export const pageKeys: PageKey[] = ['home', ...landingKeys, 'about', 'scope', 'team', 'privacy'];
 export const isLanding = (p: PageKey | null): p is LandingKey => !!p && (landingKeys as string[]).includes(p);
 
 // English lives at the root, every other language under its code: /it/chi-siamo/
