@@ -4,3 +4,4 @@ shots/
 .env
 *.log
 *-private.php
+deploy/standalone/dist/
