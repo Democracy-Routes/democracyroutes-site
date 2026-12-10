@@ -66,11 +66,10 @@ const es: typeof en = {
   },
   contact: {
     title: 'Contacto',
-    eyebrow: 'Escríbenos',
-    subtitle: '¿Estás preparando una asamblea, una consulta o un piloto? Escríbenos.',
-    emailText: "¿Cuántas personas asistirán, en qué idioma se hablará y cuándo será la reunión?",
-    sourceTitle: 'Código abierto',
-    sourceText: 'Contribuciones, comentarios y pull requests son bienvenidos.',
+    eyebrow: 'Colaboremos',
+    subtitle: '¿Te interesa usar Democracy Routes, organizar un piloto o colaborar en investigación y desarrollo?',
+    meeting: 'Reservar una reunión',
+    contribute: 'Contribuir en GitHub',
   },
   privacy: {
     title: 'Privacidad',

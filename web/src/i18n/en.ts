@@ -66,11 +66,10 @@ export default {
   },
   contact: {
     title: 'Contact',
-    eyebrow: 'Get in touch',
-    subtitle: 'Planning an assembly, a consultation or a pilot? Write to us.',
-    emailText: "How many people are coming, what language will you use, and when is the meeting?",
-    sourceTitle: 'Open source',
-    sourceText: 'Contributions, feedback and pull requests are welcome.',
+    eyebrow: "Let's collaborate",
+    subtitle: 'Interested in using Democracy Routes, organising a pilot or collaborating on research and development?',
+    meeting: 'Book a meeting',
+    contribute: 'Contribute on GitHub',
   },
   privacy: {
     title: 'Privacy',

@@ -113,6 +113,16 @@ const install = page === 'stack' ? ti[lang] : null;
               ))}
             </ul>
           </section>
+          <section class="about-contact" id="contact">
+            <div>
+              <h2>{s.contact.eyebrow}</h2>
+              <p>{s.contact.subtitle}</p>
+            </div>
+            <p class="about-contact-actions">
+              <a class="button button-primary" href="https://cal.com/aleoppo/30min" rel="noopener">{s.contact.meeting}</a>
+              <a class="about-contribute" href={L.github} rel="noopener">{s.contact.contribute}</a>
+            </p>
+          </section>
           <section class="scope-how" id="scope">
             <h2>{s.scope.forTitle}</h2>
             <ul class="for-list">{s.scope.for.map((item) => <li>{item}</li>)}</ul>
@@ -120,23 +130,6 @@ const install = page === 'stack' ? ti[lang] : null;
           <section class="scope-how">
             <h2>{s.about.visionTitle}</h2>
             <p>{s.about.vision}</p>
-          </section>
-          <section class="about-contact" id="contact">
-            <h2>{s.contact.eyebrow}</h2>
-            <p class="section-lede">{s.contact.subtitle}</p>
-            <div class="contact-grid">
-              <section class="card c1">
-                <h3>{s.ui.nav.contact}</h3>
-                <p class="big"><a href={site.contactUrl}>{site.contactLabel}</a></p>
-                <p>{s.contact.emailText}</p>
-                <p class="button-row"><a class="button button-primary" href="https://cal.com/aleoppo/30min" rel="noopener">Book a demo</a></p>
-              </section>
-              <section class="card c2">
-                <h3>{s.contact.sourceTitle}</h3>
-                <p class="big"><a href={L.github} rel="noopener">github.com/Democracy-Routes</a></p>
-                <p>{s.contact.sourceText}</p>
-              </section>
-            </div>
           </section>
         </>
       )}

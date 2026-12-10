@@ -190,11 +190,12 @@ ul,ol{margin:0;padding:0}
 img.avatar{width:96px;height:96px;object-fit:cover;box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--c)}
 .avatar{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--c);color:#fff;font:600 1.5rem var(--serif);margin-bottom:1rem}
 @media (prefers-color-scheme:dark){.avatar{color:#0c141f}}
-.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.contact-grid .card{border-top:5px solid var(--c);border-top-left-radius:6px;border-top-right-radius:6px}
-.contact-grid h3{font:700 .78rem/1.3 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
-.about-contact{margin-top:clamp(40px,6vw,72px);scroll-margin-top:4rem}
-.big{font:560 1.35rem/1.25 var(--serif);overflow-wrap:anywhere}
+.about-contact{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;margin-top:24px;padding:26px 28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);scroll-margin-top:4rem}
+.about-contact h2{margin-bottom:8px;font-size:clamp(1.5rem,3vw,2rem)}
+.about-contact p{margin:0}
+.about-contact>div>p{color:var(--muted)}
+.about-contact-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.about-contribute{font-weight:600;font-size:.92rem}
 
 /* product pages */
 .lp-hero .hero-inner{align-items:center;padding-bottom:clamp(36px,6vw,72px)}
@@ -271,7 +272,7 @@ img.avatar{width:96px;height:96px;object-fit:cover;box-shadow:0 0 0 3px var(--su
   .route-step{grid-template-columns:46px minmax(0,1fr);align-items:start}
   .route-text{padding-top:6px}
   .route-scene{grid-column:2}
-  .tools,.why,.scope-pair,.contact-grid,.do-list,.page-cols{grid-template-columns:1fr}
+  .tools,.why,.scope-pair,.about-contact,.do-list,.page-cols{grid-template-columns:1fr}
   .handover{transform:translate(-50%,-50%) rotate(90deg)}
   .features,.doc-links,.related{grid-template-columns:1fr 1fr}
   .lp-steps{grid-template-columns:1fr 1fr}
@@ -336,8 +337,7 @@ img.avatar{width:96px;height:96px;object-fit:cover;box-shadow:0 0 0 3px var(--su
 .install-version strong{color:var(--ink);font-size:1rem}
 .install-terminal{overflow:hidden;background:#0e1b2a;color:#e9eef5;border:1px solid #27364b;border-radius:var(--radius);box-shadow:var(--shadow)}
 .install-terminal-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid #27364b;color:#b9c2cf;font:600 .85rem var(--sans)}
-.copy-button{display:none;flex:none;align-items:center;justify-content:center;min-height:40px;padding:7px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:650 .82rem var(--sans);cursor:pointer}
-.js .copy-button{display:inline-flex}
+.copy-button{display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:40px;padding:7px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:650 .82rem var(--sans);cursor:pointer}
 .copy-button:hover{background:var(--l2);border-color:var(--l2);color:#fff}
 .yaml-preview{padding:14px 0;overflow:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
 .yaml-line{display:flex;min-width:max-content;padding-right:20px}
@@ -355,7 +355,22 @@ img.avatar{width:96px;height:96px;object-fit:cover;box-shadow:0 0 0 3px var(--su
 .install-command{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:10px 0}
 .install-command>div{min-width:0;flex:1}
 .install-command span{display:block;margin-bottom:5px;color:var(--muted);font-size:.88rem}
-.install-command pre{overflow:auto;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.install-command pre{overflow:auto;margin:0;white-space:pre;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.install-command>pre{min-width:0;flex:1}
+.install-workflow{list-style:none;margin:0;padding:0;max-width:960px}
+.install-workflow-step{padding:24px 0;border-top:1px solid var(--line)}
+.install-workflow-step>h3{margin-bottom:8px;font-size:1.3rem}
+.install-workflow-step>p{max-width:760px;color:var(--muted)}
+.install-command-label{margin:22px 0 0;font-size:1rem}
+.docker-prerequisites{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.docker-prerequisites>summary{cursor:pointer;padding:16px 18px;font-weight:650}
+.docker-prerequisites>p{margin:0;padding:0 18px;color:var(--muted)}
+.docker-prerequisite-grid{padding:0 18px 18px}
+.docker-prerequisite-grid h4{margin:22px 0 10px;font-size:.95rem}
+.docker-prerequisite-grid h4 a{font-weight:500;color:var(--muted)}
+.advanced-config{margin-top:20px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.advanced-config>summary{cursor:pointer;padding:16px 18px;font-weight:650;background:var(--surface)}
+.advanced-config>.install-terminal{border:0;border-radius:0;box-shadow:none}
 .install-requirements{border-block:1px solid var(--line);margin-top:32px}
 .install-requirements summary{cursor:pointer;padding:18px 0;font-weight:650}
 .install-requirements li{margin:0 0 12px 20px}
@@ -364,17 +379,24 @@ img.avatar{width:96px;height:96px;object-fit:cover;box-shadow:0 0 0 3px var(--su
 .nextcloud-logo{flex:none;width:74px;height:74px;fill:none;stroke:#0082c9;stroke-width:4}
 .nextcloud-heading .section-lede{margin-bottom:0}
 .nextcloud-status{padding:14px 18px;border-left:4px solid #0082c9;background:var(--surface)}
-.nextcloud-steps{display:grid;gap:18px;margin-top:30px}
+.nextcloud-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:30px}
+.nextcloud-step{min-width:0}
 .nextcloud-step h3{display:flex;align-items:center;gap:12px;font:650 1rem var(--sans)}
 .nextcloud-step h3>span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#0082c9;color:#fff;font-size:.85rem}
 .nextcloud-step .install-command{margin:0}
-.install-resource-links{list-style:none;display:grid;gap:12px}
-.install-resource-links .button{margin-top:10px}
+.install-support{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:26px 28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.install-support .section-title{margin-bottom:8px;font-size:clamp(1.5rem,3vw,2rem)}
+.install-support p{margin:0}
+.install-support>div>p{color:var(--muted)}
+.install-support-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.install-support-actions>a:not(.button){font-weight:600}
+.install-resource-links{list-style:none;display:flex;flex-wrap:wrap;gap:12px 24px;margin:22px 0 0;padding:0;font-size:.92rem}
 #docker-compose,#nextcloud{scroll-margin-top:5rem}
 @media(max-width:900px){
   .install-visual{width:100%;max-width:560px;justify-self:center}
   .install-heading{display:block}
   .install-version{display:inline-flex;margin-top:18px}
+  .install-support{grid-template-columns:1fr}
 }
 @media(max-width:640px){
   .install-hero .hero-inner{padding-top:38px}

@@ -5,6 +5,7 @@ import { site, type Lang } from '../data/site';
 import { docsUrl } from '../data/landing';
 import { href as pageHref } from '../i18n';
 import { ti } from '../i18n/install';
+import { applicationCommands, dockerCommands } from '../data/install';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -17,6 +18,10 @@ const nextcloudDocs = `${docsUrl}/getting-started/install-nextcloud/`;
 const requirementsDocs = `${docsUrl}/getting-started/requirements/`;
 const backupDocs = `${docsUrl}/admin/backups/`;
 const calUrl = 'https://cal.com/aleoppo/30min';
+const dockerDocs = {
+  ubuntu: 'https://docs.docker.com/engine/install/ubuntu/',
+  debian: 'https://docs.docker.com/engine/install/debian/',
+};
 ---
 <section class="install-hero">
   <div class="wrap hero-inner">
@@ -62,26 +67,57 @@ const calUrl = 'https://cal.com/aleoppo/30min';
       <p class="install-version"><span>{s.version}</span><strong>{manifest.bundle_version}</strong></p>
     </div>
 
-    <div class="install-terminal">
-      <div class="install-terminal-bar"><span aria-hidden="true">compose.yml</span><button class="copy-button" type="button" aria-label={`${s.copy}: compose.yml`} data-copy-source="compose-source" data-copy-label={s.copy} data-copied-label={s.copied} data-failed-label={s.copyFailed}>{s.copy}</button></div>
-      <pre id="compose-source" hidden>{composeYaml}</pre>
-      <div class="yaml-preview" aria-label="compose.yml">
-        {preview.map((line, i) => {
-          const match = line.match(/^(\s*(?:-\s+)?)([A-Za-z_][\w-]*)(:)(.*)$/);
-          return <div class="yaml-line"><span class="yaml-number" aria-hidden="true">{i + 1}</span><code>{line.trimStart().startsWith('#') ? <span class="yaml-comment">{line}</span> : match ? <>{match[1]}<span class="yaml-key">{match[2]}</span><span class="yaml-punctuation">{match[3]}</span><span>{match[4]}</span></> : line}</code></div>;
-        })}
-      </div>
-      <details class="yaml-details">
-        <summary>{s.expand}</summary>
-        <div class="yaml-preview yaml-full">
-          {lines.map((line, i) => {
+    <ol class="install-workflow">
+      <li class="install-workflow-step">
+        <h3>{s.dockerStepTitle}</h3>
+        <p>{s.dockerStepText}</p>
+        <details class="docker-prerequisites">
+          <summary>{s.dockerMissing}</summary>
+          <p>{s.dockerRepositoryNote}</p>
+          <div class="docker-prerequisite-grid">
+            <section>
+              <h4>Ubuntu 24.04 LTS · <a href={dockerDocs.ubuntu} rel="noopener">{s.dockerOfficial}</a></h4>
+              <div class="install-command"><pre id="docker-ubuntu"><code>{dockerCommands.ubuntu}</code></pre><button class="copy-button" type="button" aria-label={`${s.copy}: Ubuntu 24.04 LTS`} data-copy-source="docker-ubuntu" data-copy-label={s.copy} data-copied-label={s.copied} data-failed-label={s.copyFailed}>{s.copy}</button></div>
+            </section>
+            <section>
+              <h4>Debian 13 · <a href={dockerDocs.debian} rel="noopener">{s.dockerOfficial}</a></h4>
+              <div class="install-command"><pre id="docker-debian"><code>{dockerCommands.debian}</code></pre><button class="copy-button" type="button" aria-label={`${s.copy}: Debian 13`} data-copy-source="docker-debian" data-copy-label={s.copy} data-copied-label={s.copied} data-failed-label={s.copyFailed}>{s.copy}</button></div>
+            </section>
+          </div>
+        </details>
+        <h4 class="install-command-label">{s.dockerVerifyLabel}</h4>
+        <div class="install-command"><pre id="docker-verify"><code>{dockerCommands.verify}</code></pre><button class="copy-button" type="button" aria-label={`${s.copy}: ${s.dockerVerifyLabel}`} data-copy-source="docker-verify" data-copy-label={s.copy} data-copied-label={s.copied} data-failed-label={s.copyFailed}>{s.copy}</button></div>
+      </li>
+      {showDistribution && s.applicationSteps.map((step, i) => <li class="install-workflow-step">
+        <h3>{step.title}</h3>
+        <p>{step.text}</p>
+        <div class="install-command"><pre id={`application-command-${i}`}><code>{applicationCommands[i]}</code></pre><button class="copy-button" type="button" aria-label={`${s.copy}: ${step.title}`} data-copy-source={`application-command-${i}`} data-copy-label={s.copy} data-copied-label={s.copied} data-failed-label={s.copyFailed}>{s.copy}</button></div>
+      </li>)}
+    </ol>
+
+    <details class="advanced-config">
+      <summary>{s.advancedTitle}</summary>
+      <div class="install-terminal">
+        <div class="install-terminal-bar"><span aria-hidden="true">compose.yml</span><button class="copy-button" type="button" aria-label={`${s.copy}: compose.yml`} data-copy-source="compose-source" data-copy-label={s.copy} data-copied-label={s.copied} data-failed-label={s.copyFailed}>{s.copy}</button></div>
+        <pre id="compose-source" hidden>{composeYaml}</pre>
+        <div class="yaml-preview" aria-label="compose.yml">
+          {preview.map((line, i) => {
             const match = line.match(/^(\s*(?:-\s+)?)([A-Za-z_][\w-]*)(:)(.*)$/);
             return <div class="yaml-line"><span class="yaml-number" aria-hidden="true">{i + 1}</span><code>{line.trimStart().startsWith('#') ? <span class="yaml-comment">{line}</span> : match ? <>{match[1]}<span class="yaml-key">{match[2]}</span><span class="yaml-punctuation">{match[3]}</span><span>{match[4]}</span></> : line}</code></div>;
           })}
         </div>
-      </details>
-      <p class="install-copy-note">{s.collapse}</p>
-    </div>
+        <details class="yaml-details">
+          <summary>{s.expand}</summary>
+          <div class="yaml-preview yaml-full">
+            {lines.map((line, i) => {
+              const match = line.match(/^(\s*(?:-\s+)?)([A-Za-z_][\w-]*)(:)(.*)$/);
+              return <div class="yaml-line"><span class="yaml-number" aria-hidden="true">{i + 1}</span><code>{line.trimStart().startsWith('#') ? <span class="yaml-comment">{line}</span> : match ? <>{match[1]}<span class="yaml-key">{match[2]}</span><span class="yaml-punctuation">{match[3]}</span><span>{match[4]}</span></> : line}</code></div>;
+            })}
+          </div>
+        </details>
+        <p class="install-copy-note">{s.collapse}</p>
+      </div>
+    </details>
     <p class="copy-status" data-copy-status aria-live="polite"></p>
 
     {showDistribution && <>
@@ -90,10 +126,6 @@ const calUrl = 'https://cal.com/aleoppo/30min';
         <a href="/install/.env.example" download=".env.example">{s.downloadEnv}</a>
         <a href={`/install/${archive}`} download>{s.downloadBundle}</a>
         <a href={`/install/${archive}.sha256`} download>{s.downloadChecksum}</a>
-      </div>
-      <div class="install-commands">
-        <h3>{s.commandsTitle}</h3>
-        {s.commands.map((command, i) => <div class="install-command"><div><span>{command.label}</span><pre id={`compose-command-${i}`}><code>{command.code}</code></pre></div><button class="copy-button" type="button" aria-label={`${s.copy}: ${command.label}`} data-copy-source={`compose-command-${i}`} data-copy-label={s.copy} data-copied-label={s.copied} data-failed-label={s.copyFailed}>{s.copy}</button></div>)}
       </div>
       <p><a href={`/install/README.md`} download>{s.docs}</a></p>
     </>}
@@ -121,14 +153,15 @@ const calUrl = 'https://cal.com/aleoppo/30min';
 </section>
 
 <section class="section install-resources">
-  <div class="wrap lp-split">
-    <h2 class="section-title">{s.resources}</h2>
+  <div class="wrap">
+    <div class="install-support">
+      <div><h2 class="section-title">{s.supportTitle}</h2><p>{s.supportText}</p></div>
+      <p class="install-support-actions"><a class="button button-primary" href={calUrl} rel="noopener">{s.bookCall}</a><a href={docsUrl} rel="noopener">{s.documentation}</a></p>
+    </div>
     <ul class="install-resource-links">
       <li><a href={requirementsDocs} rel="noopener">{s.systemRequirements}</a></li>
-      <li><a href={docsUrl} rel="noopener">Documentation</a></li>
       <li><a href={backupDocs} rel="noopener">{s.updatesBackups}</a></li>
       <li><a href={site.links.github} rel="noopener">{s.github}</a></li>
-      <li><a class="button button-primary" href={calUrl} rel="noopener">{s.bookDemo}</a></li>
     </ul>
   </div>
 </section>

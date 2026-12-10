@@ -66,11 +66,10 @@ const de: typeof en = {
   },
   contact: {
     title: 'Kontakt',
-    eyebrow: 'Schreiben Sie uns',
-    subtitle: 'Sie planen einen Bürgerrat, eine Konsultation oder ein Pilotprojekt? Schreiben Sie uns.',
-    emailText: "Wie viele Menschen kommen, in welcher Sprache findet das Treffen statt und wann ist es geplant?",
-    sourceTitle: 'Open Source',
-    sourceText: 'Beiträge, Feedback und Pull Requests sind willkommen.',
+    eyebrow: 'Lassen Sie uns zusammenarbeiten',
+    subtitle: 'Möchten Sie Democracy Routes einsetzen, ein Pilotprojekt organisieren oder bei Forschung und Entwicklung zusammenarbeiten?',
+    meeting: 'Termin vereinbaren',
+    contribute: 'Auf GitHub mitwirken',
   },
   privacy: {
     title: 'Datenschutz',
