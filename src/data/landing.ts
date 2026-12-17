@@ -39,7 +39,7 @@ export const landing: Record<LandingKey, {
   nextcloud: {
     scene: 4,
     docsHome: `${D}/getting-started/install-nextcloud/`,
-    source: site.links.citizensSource,
+    source: site.links.nextcloudSource,
     docs: [
       `${D}/getting-started/requirements/`,
       `${D}/getting-started/install-nextcloud/`,
@@ -51,7 +51,7 @@ export const landing: Record<LandingKey, {
   stack: {
     scene: null,
     docsHome: `${D}/getting-started/standalone/`,
-    source: site.links.github,
+    source: site.links.selfHosted,
     docs: [
       `${D}/getting-started/requirements/`,
       `${D}/getting-started/standalone/`,

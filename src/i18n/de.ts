@@ -71,6 +71,8 @@ const de: typeof en = {
     emailText: "Wie viele Menschen kommen, in welcher Sprache findet das Treffen statt und wann ist es geplant?",
     sourceTitle: 'Open Source',
     sourceText: 'Issues und Pull Requests sind bei beiden Werkzeugen willkommen.',
+    meeting: 'Termin vereinbaren',
+    contribute: 'Auf GitHub mitwirken',
   },
   privacy: {
     title: 'Datenschutz',

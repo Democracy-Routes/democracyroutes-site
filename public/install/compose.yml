@@ -1,0 +1,60 @@
+name: ${COMPOSE_PROJECT_NAME:-democracyroutes}
+
+services:
+  citizens:
+    image: ${CITIZENS_IMAGE:-ghcr.io/democracy-routes/citizens:1.0.0-alpha.1}
+    environment:
+      APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env}
+      APP_PERSISTENT_STORAGE: /data
+      CITIZENS_MODE: standalone
+      CITIZENS_PUBLIC_URL: ${CITIZENS_PUBLIC_URL:?Set CITIZENS_PUBLIC_URL in .env}
+      CITIZENS_TRUSTED_PROXIES: ${PROXY_IP:-172.31.254.10}
+      CITIZENS_JOB_WORKERS: ${CITIZENS_JOB_WORKERS:-4}
+      CITIZENS_BOOTSTRAP_ADMIN_USER: ${CITIZENS_BOOTSTRAP_ADMIN_USER:-}
+      CITIZENS_BOOTSTRAP_ADMIN_PASSWORD: ${CITIZENS_BOOTSTRAP_ADMIN_PASSWORD:-}
+      CITIZENS_SMTP_URL: ${CITIZENS_SMTP_URL:-}
+      CITIZENS_MAIL_FROM: ${CITIZENS_MAIL_FROM:-}
+      CITIZENS_OIDC_ISSUER: ${CITIZENS_OIDC_ISSUER:-}
+      CITIZENS_OIDC_CLIENT_ID: ${CITIZENS_OIDC_CLIENT_ID:-}
+      CITIZENS_OIDC_CLIENT_SECRET: ${CITIZENS_OIDC_CLIENT_SECRET:-}
+      CITIZENS_OIDC_SCOPES: ${CITIZENS_OIDC_SCOPES:-openid}
+    volumes:
+      - citizens_data:/data
+    networks:
+      - edge
+    mem_limit: 2g
+    memswap_limit: 2g
+    restart: unless-stopped
+
+  proxy:
+    image: ${PROXY_IMAGE:-nginx:1.27-alpine}
+    environment:
+      CITIZENS_HOST: ${CITIZENS_HOST:?Set CITIZENS_HOST in .env}
+      NGINX_ENVSUBST_FILTER: "^CITIZENS_HOST$$"
+    volumes:
+      - ./proxy/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+    ports:
+      - "${PROXY_BIND:-127.0.0.1}:${HTTP_PORT:-18080}:8080"
+    depends_on:
+      citizens:
+        condition: service_healthy
+    networks:
+      edge:
+        ipv4_address: ${PROXY_IP:-172.31.254.10}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null --header=\"Host: $${CITIZENS_HOST}\" http://127.0.0.1:8080/heartbeat || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    mem_limit: 64m
+    memswap_limit: 64m
+    restart: unless-stopped
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: ${EDGE_SUBNET:-172.31.254.0/24}
+
+volumes:
+  citizens_data:

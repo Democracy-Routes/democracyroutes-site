@@ -1,0 +1,41 @@
+{
+  "bundle_version": "0.3.0-alpha.2",
+  "status": "experimental-public-alpha",
+  "public_alpha_available": true,
+  "public_distribution_ready": false,
+  "default_deployment": "standalone",
+  "citizens": {
+    "application_version": "1.0.0-alpha.1",
+    "stabilization_base_commit": "29c66db24010d21b91c475232f5d32c8cde6589d",
+    "release_commit": "db7f3e4c0deb51bfcbf76cde8dc8f9cefb2108b2",
+    "image": "ghcr.io/democracy-routes/citizens:1.0.0-alpha.1",
+    "image_digest": "sha256:476c1205ce464de4246ce709263cc5544e6c09b99007284884aabd93822caf73",
+    "architecture": "linux/amd64"
+  },
+  "polis": {
+    "required": false,
+    "override": "compose.polis.yml",
+    "base_version": "PolisOrbis 1.5.0 with Democracy Routes integrations",
+    "source_commit": "b9d34aec3dd4d553d44ccce5cfba7abd8a3dca00",
+    "underscore_update_commit": "4469ae7bfa84e2549b9ed12e50deea22d04b49c7",
+    "underscore_update_included": false,
+    "server_image": "local/democracyroutes-polis-server:1.5.0-dr2.b9d34ae",
+    "file_server_image": "local/democracyroutes-polis-file-server:1.5.0-dr1.b9d34ae",
+    "math_image": "registry.gitlab.com/copernicani/polisorbis/codebase/math:1.5.0",
+    "postgres_image": "registry.gitlab.com/copernicani/polisorbis/codebase/postgres:1.5.0"
+  },
+  "validation": {
+    "historical_standalone_source_candidate": "29c66db: isolated Compose startup, health, bootstrap admin login, synthetic assembly creation and restart persistence passed",
+    "public_image_anonymous_pull": true,
+    "public_repository_clone": true,
+    "standalone_startup": true,
+    "standalone_onboarding": true,
+    "standalone_restart_persistence": true,
+    "standalone_clean_shutdown": true,
+    "standalone_backup_restore": false,
+    "optional_full_stack_regression": "not repeated for this distribution; the optional Polis source remains pinned to b9d34ae",
+    "fresh_vps": false,
+    "public_https": false,
+    "nextcloud_runtime": "not tested in this standalone release"
+  }
+}

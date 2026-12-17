@@ -71,6 +71,8 @@ export default {
     emailText: "How many people are coming, what language will you use, and when is the meeting?",
     sourceTitle: 'Open source',
     sourceText: 'Issues and pull requests are welcome on both tools.',
+    meeting: 'Book a meeting',
+    contribute: 'Contribute on GitHub',
   },
   privacy: {
     title: 'Privacy',

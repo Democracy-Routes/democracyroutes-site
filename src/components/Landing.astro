@@ -49,6 +49,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
         <a class={d.app ? 'button' : 'button button-primary'} href={d.docsHome} rel="noopener">{L.ui.viewDocs}</a>
         <a class="button" href={d.source} rel="noopener">{s.ui.sourceOnGithub}</a>
         {page === 'stack' && <a class="button" href={href(lang, 'nextcloud')}>{L.nav.nextcloud}</a>}
+        {page === 'nextcloud' && <a class="button" href={href(lang, 'stack') + '#nextcloud'}>{L.nav.stack}</a>}
       </p>
     </div>
     {d.scene !== null && <div class="lp-visual route-scene"><Scene n={d.scene} alt="" /></div>}

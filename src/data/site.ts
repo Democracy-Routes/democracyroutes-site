@@ -7,7 +7,9 @@ export const site = {
   controller: '',
   links: {
     citizensApp: 'https://citizens.democracyroutes.com',
-    citizensSource: 'https://github.com/Democracy-Routes/nextcloud-citizens',
+    citizensSource: 'https://github.com/Democracy-Routes/citizens',
+    selfHosted: 'https://github.com/Democracy-Routes/self-hosted',
+    nextcloudSource: 'https://github.com/Democracy-Routes/nextcloud-citizens',
     polisApp: 'https://polis.democracyroutes.com',
     polisSource: 'https://github.com/Democracy-Routes/polisorbis',
     github: 'https://github.com/Democracy-Routes',

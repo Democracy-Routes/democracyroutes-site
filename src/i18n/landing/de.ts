@@ -4,11 +4,11 @@ const de: typeof en = {
   slugs: {
     citizens: 'buergerrat-software',
     nextcloud: 'nextcloud-buergerrat-app',
-    stack: 'buergerrat-software-selbst-hosten',
+    stack: 'installieren',
     polis: 'polis',
     movements: 'versammlungen-fuer-bewegungen',
   },
-  nav: { citizens: 'Citizens', polis: 'Polis', stack: 'Self-Hosting', nextcloud: 'Nextcloud-App', docs: 'Doku', scope: 'Was wir tun', movements: 'Für Bewegungen' },
+  nav: { citizens: 'Citizens', polis: 'Polis', stack: 'Installation', nextcloud: 'Nextcloud-App', docs: 'Doku', scope: 'Was wir tun', movements: 'Für Bewegungen' },
   ui: {
     viewDocs: 'Dokumentation lesen',
     faqTitle: 'Fragen und Antworten',

@@ -6,11 +6,11 @@ export default {
   slugs: {
     citizens: 'citizens-assembly-software',
     nextcloud: 'nextcloud-citizens-assembly-app',
-    stack: 'self-hosted-citizen-assembly-stack',
+    stack: 'install',
     polis: 'polis',
     movements: 'assemblies-for-movements',
   },
-  nav: { citizens: 'Citizens', polis: 'Polis', stack: 'Self-hosting', nextcloud: 'Nextcloud app', docs: 'Docs', scope: 'Scope', movements: 'For movements' },
+  nav: { citizens: 'Citizens', polis: 'Polis', stack: 'Install', nextcloud: 'Nextcloud app', docs: 'Docs', scope: 'Scope', movements: 'For movements' },
   ui: {
     viewDocs: 'Read the docs',
     faqTitle: 'Questions and answers',

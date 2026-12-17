@@ -4,11 +4,11 @@ const it: typeof en = {
   slugs: {
     citizens: 'software-assemblee-cittadine',
     nextcloud: 'app-nextcloud-assemblee-cittadine',
-    stack: 'assemblee-cittadine-self-hosted',
+    stack: 'installa',
     polis: 'polis',
     movements: 'assemblee-per-movimenti',
   },
-  nav: { citizens: 'Citizens', polis: 'Polis', stack: 'Self-hosting', nextcloud: 'App Nextcloud', docs: 'Documentazione', scope: 'Cosa facciamo', movements: 'Per i movimenti' },
+  nav: { citizens: 'Citizens', polis: 'Polis', stack: 'Installa', nextcloud: 'App Nextcloud', docs: 'Documentazione', scope: 'Cosa facciamo', movements: 'Per i movimenti' },
   ui: {
     viewDocs: 'Leggi la documentazione',
     faqTitle: 'Domande e risposte',
