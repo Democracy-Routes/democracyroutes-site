@@ -58,8 +58,7 @@ const dockerDocs = {
 </section>
 
 <div class="wrap">
-  <p class="note install-note"><span class="note-label">{s.previewLabel}</span><span>{s.previewNote}</span></p>
-  <p class="note install-note"><span class="note-label">Alpha 2</span><span>{s.alpha2Recovery}</span></p>
+  <p class="note install-note"><span class="note-label">{s.previewLabel}</span><span>{s.previewNote} <strong>{s.previewLimitations}</strong> <a href={citizensRelease} rel="noopener">{s.releaseNotes}</a></span></p>
   {!showDistribution && <p class="install-production-note">{s.productionNote}</p>}
 </div>
 
