@@ -6,6 +6,7 @@ export default {
   previewLabel: 'Citizens Public Alpha',
   previewNote: 'Citizens ist ein funktionierendes Open-Source-MVP, das bereits in einer realen Versammlung mit etwa 50 Teilnehmenden eingesetzt wurde. Die stabilisierte Public Alpha steht für Evaluation, Experimente und sorgfältig betreute Piloten zur Verfügung.',
   productionNote: 'Experimentelle Verfügbarkeit ist keine Produktionszertifizierung. Unabhängige Prüfung, Fresh-VPS/HTTPS-Abnahme, Tests auf physischen Geräten und vollständige Backup/Wiederherstellungs-Abnahme stehen noch aus.',
+  alpha2Recovery: 'Alpha 2 verbessert die Wiederherstellung nach versehentlichem Neuladen oder Schließen der Aufnahmeseite, die Wiederherstellung widerrufener Sitzungen und die sichere Gerätezuordnung, bewahrt die Herkunft unterbrochener Aufnahmen und verweigert den Abschluss bei fehlenden Chunks. Tests auf physischen Geräten und die Produktionsabnahme stehen noch aus.',
   arch: { phones: 'Telefone an den Tischen', voters: 'Abstimmende', proxy: 'Nginx · HTTPS', citizens: 'Democracy Routes', citizensNote: 'Aufnahme, Analyse und Berichte', polis: 'Polis', polisNote: 'Optionale externe Integration', bridge: 'Optional · freigegebene Statements' },
   composeTitle: 'Docker Compose',
   composeLede: 'Eigenständiges Democracy Routes ohne Polis-Container oder -Konfiguration. Die Standardinstallation lädt das versionierte öffentliche Citizens-Image; Source-Builds und die optionale Polis-Erweiterung sind getrennt.',
@@ -32,8 +33,8 @@ export default {
     'Systemruhezustand, Bildschirmsperre und Browserabbruch können die Aufnahme unterbrechen. Verlassen Sie sich bei kritischen Aufnahmen nicht auf diese Alpha als einzige Kopie.',
     'Konfigurieren Sie Datenschutz, Aufbewahrung und KI-Anbieter für Ihr Treffen. Self-Hosting allein begründet keine DSGVO-Konformität.',
   ],
-  citizensRelease: 'Citizens 1.0.0-alpha.1 Release',
-  selfHostedRelease: 'Self-hosted 0.3.0-alpha.2 Release und Dokumentation',
+  citizensRelease: 'Citizens 1.0.0-alpha.2 Release',
+  selfHostedRelease: 'Self-hosted 0.3.0-alpha.3 Release und Dokumentation',
   docs: 'Installations- und Administrationshandbuch', requirementsTitle: 'Vor der Installation',
   requirements: [
     'AMD64-Server mit Docker Engine, Compose und Buildx. Zielumgebungen sind Debian 13 und Ubuntu 24.04 LTS.',

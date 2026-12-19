@@ -7,6 +7,7 @@ export default {
   previewLabel: 'Citizens Public Alpha',
   previewNote: 'Citizens is a functioning open-source MVP, already used in a real assembly of about 50 participants. The stabilized Public Alpha is available for evaluation, experimentation and carefully supervised pilots.',
   productionNote: 'Experimental availability is not production certification. Independent review, fresh-VPS/HTTPS acceptance, physical-device tests and full backup/restore acceptance remain outstanding.',
+  alpha2Recovery: 'Alpha 2 improves recovery after accidental recorder-page reloads or tab closures, revoked-session recovery and secure device rebinding, preserves interrupted-recording provenance, and rejects completion when chunks are missing. Physical-device testing and production acceptance remain outstanding.',
   arch: { phones: 'Table phones', voters: 'Voters', proxy: 'Nginx · HTTPS', citizens: 'Democracy Routes', citizensNote: 'Recording, analysis and reports', polis: 'Polis', polisNote: 'Optional external integration', bridge: 'Optional · approved statements' },
   composeTitle: 'Docker Compose',
   composeLede: 'Standalone Democracy Routes, with no Polis containers or configuration required. The default installation pulls the versioned public Citizens image; source builds and the optional Polis override are separate.',
@@ -41,8 +42,8 @@ export default {
     'Browser suspension, screen locking and browser termination can interrupt recording. Do not rely on this Alpha as the only copy of a critical recording.',
     'Configure privacy, retention and AI providers for your event. Self-hosting does not automatically establish GDPR compliance.',
   ],
-  citizensRelease: 'Citizens 1.0.0-alpha.1 release',
-  selfHostedRelease: 'Self-hosted 0.3.0-alpha.2 release and documentation',
+  citizensRelease: 'Citizens 1.0.0-alpha.2 release',
+  selfHostedRelease: 'Self-hosted 0.3.0-alpha.3 release and documentation',
   docs: 'Read installation and administration guide',
   requirementsTitle: 'Before installation',
   requirements: [

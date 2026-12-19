@@ -7,6 +7,7 @@ export default {
   previewLabel: 'Citizens Public Alpha',
   previewNote: 'Citizens è un MVP open source funzionante, già usato in un’assemblea reale di circa 50 partecipanti. La Public Alpha stabilizzata è disponibile per valutazione, sperimentazione e piloti attentamente supervisionati.',
   productionNote: 'La disponibilità sperimentale non è una certificazione di produzione. Revisione indipendente, accettazione fresh-VPS/HTTPS, test su dispositivi fisici e verifica completa di backup/ripristino restano in sospeso.',
+  alpha2Recovery: 'Alpha 2 migliora il recupero dopo la chiusura accidentale della pagina o della scheda di registrazione, il recupero delle sessioni revocate e la riassociazione sicura dei dispositivi, conserva la provenienza delle registrazioni interrotte e rifiuta il completamento quando mancano chunk. I test su dispositivi fisici e l’accettazione in produzione restano in sospeso.',
   arch: { phones: 'Telefoni dei tavoli', voters: 'Votanti', proxy: 'Nginx · HTTPS', citizens: 'Democracy Routes', citizensNote: 'Registrazione, analisi e report', polis: 'Polis', polisNote: 'Integrazione esterna opzionale', bridge: 'Opzionale · statement approvati' },
   composeTitle: 'Docker Compose',
   composeLede: 'Democracy Routes standalone, senza container o configurazione Polis. L’installazione predefinita scarica l’immagine pubblica versionata di Citizens; build da sorgente e override Polis sono separati.',
@@ -36,8 +37,8 @@ export default {
     'Sospensione del sistema, blocco dello schermo e chiusura del browser possono interrompere la registrazione. Non affidare a questa Alpha l’unica copia di una registrazione critica.',
     'Configura privacy, conservazione e provider AI per il tuo evento. Il self-hosting non garantisce automaticamente la conformità GDPR.',
   ],
-  citizensRelease: 'Release Citizens 1.0.0-alpha.1',
-  selfHostedRelease: 'Release self-hosted 0.3.0-alpha.2 e documentazione',
+  citizensRelease: 'Release Citizens 1.0.0-alpha.2',
+  selfHostedRelease: 'Release self-hosted 0.3.0-alpha.3 e documentazione',
   docs: 'Guida all’installazione e all’amministrazione',
   requirementsTitle: 'Prima dell’installazione',
   requirements: [

@@ -6,6 +6,7 @@ export default {
   previewLabel: 'Citizens Public Alpha',
   previewNote: 'Citizens es un MVP de código abierto funcional, ya utilizado en una asamblea real de unos 50 participantes. La Public Alpha estabilizada está disponible para evaluación, experimentación y pilotos cuidadosamente supervisados.',
   productionNote: 'La disponibilidad experimental no es una certificación de producción. La revisión independiente, la aceptación fresh-VPS/HTTPS, las pruebas en dispositivos físicos y la aceptación completa de copia de seguridad/restauración siguen pendientes.',
+  alpha2Recovery: 'Alpha 2 mejora la recuperación tras recargar o cerrar accidentalmente la página de grabación, la recuperación de sesiones revocadas y la reasociación segura de dispositivos, conserva la procedencia de las grabaciones interrumpidas y rechaza la finalización cuando faltan chunks. Las pruebas en dispositivos físicos y la aceptación en producción siguen pendientes.',
   arch: { phones: 'Teléfonos de las mesas', voters: 'Votantes', proxy: 'Nginx · HTTPS', citizens: 'Democracy Routes', citizensNote: 'Grabación, análisis e informes', polis: 'Polis', polisNote: 'Integración externa opcional', bridge: 'Opcional · propuestas aprobadas' },
   composeTitle: 'Docker Compose',
   composeLede: 'Democracy Routes independiente, sin contenedores ni configuración de Polis. La instalación predeterminada descarga la imagen pública versionada de Citizens; las compilaciones desde el código y la extensión Polis son independientes.',
@@ -32,8 +33,8 @@ export default {
     'La suspensión del sistema, el bloqueo de pantalla y el cierre del navegador pueden interrumpir la grabación. No dependas de esta Alpha como única copia de una grabación crítica.',
     'Configura la privacidad, la retención y los proveedores de IA para tu evento. El autoalojamiento no garantiza automáticamente el cumplimiento del RGPD.',
   ],
-  citizensRelease: 'Publicación Citizens 1.0.0-alpha.1',
-  selfHostedRelease: 'Publicación self-hosted 0.3.0-alpha.2 y documentación',
+  citizensRelease: 'Publicación Citizens 1.0.0-alpha.2',
+  selfHostedRelease: 'Publicación self-hosted 0.3.0-alpha.3 y documentación',
   docs: 'Guía de instalación y administración', requirementsTitle: 'Antes de instalar',
   requirements: [
     'Servidor AMD64 con Docker Engine, Compose y Buildx. Los entornos de aceptación son Debian 13 y Ubuntu 24.04 LTS.',

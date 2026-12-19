@@ -37,7 +37,7 @@ export const applicationCommands = [
   `mkdir -p democracy-routes
 cd democracy-routes
 git clone https://github.com/Democracy-Routes/self-hosted.git .
-git checkout v0.3.0-alpha.2`,
+git checkout v0.3.0-alpha.3`,
   `cp .env.example .env
 chmod 600 .env
 openssl rand -hex 32`,

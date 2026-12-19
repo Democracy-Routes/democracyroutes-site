@@ -14,8 +14,8 @@ const lines = composeYaml.replace(/\n$/, '').split('\n');
 const preview = lines.slice(0, 28);
 const archive = `democracyroutes-standalone-${manifest.bundle_version}.zip`;
 const showDistribution = import.meta.env.DEV || manifest.public_alpha_available;
-const citizensRelease = `${site.links.citizensSource}/releases/tag/v1.0.0-alpha.1`;
-const selfHostedRelease = `${site.links.selfHosted}/releases/tag/v0.3.0-alpha.2`;
+const citizensRelease = `${site.links.citizensSource}/releases/tag/v1.0.0-alpha.2`;
+const selfHostedRelease = `${site.links.selfHosted}/releases/tag/v0.3.0-alpha.3`;
 const nextcloudDocs = `${docsUrl}/getting-started/install-nextcloud/`;
 const requirementsDocs = `${docsUrl}/getting-started/requirements/`;
 const backupDocs = `${docsUrl}/admin/backups/`;
@@ -59,6 +59,7 @@ const dockerDocs = {
 
 <div class="wrap">
   <p class="note install-note"><span class="note-label">{s.previewLabel}</span><span>{s.previewNote}</span></p>
+  <p class="note install-note"><span class="note-label">Alpha 2</span><span>{s.alpha2Recovery}</span></p>
   {!showDistribution && <p class="install-production-note">{s.productionNote}</p>}
 </div>
 
